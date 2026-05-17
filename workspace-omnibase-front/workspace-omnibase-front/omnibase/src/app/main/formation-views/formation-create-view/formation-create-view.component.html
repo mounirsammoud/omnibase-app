@@ -1,0 +1,117 @@
+<form (ngSubmit)="onSubmit()">
+
+  <div class="modal-header d-flex flex-row">
+    <h2 mat-dialog-title class="modal-header-h2">
+      {{ isEdit ? 'Modifier la formation' : 'Ajouter une formation' }}
+    </h2>
+    <button mat-button type="button" (click)="onCancel()" style="margin-left: auto; color: #445d7b;">X</button>
+  </div>
+
+  <div class="d-flex flex-column padding-24">
+    <mat-dialog-content>
+
+      <mat-form-field class="full-width" appearance="fill">
+        <mat-label>Titre</mat-label>
+        <input type="text" matInput [formControl]="formControl.controls.titre"
+          [errorStateMatcher]="matcher" placeholder="Ex. Formation Angular">
+        @if (formControl.controls.titre.hasError('required')) {
+          <mat-error>Le titre est <strong>obligatoire</strong></mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field class="full-width" appearance="fill">
+        <mat-label>Description</mat-label>
+        <textarea matInput [formControl]="formControl.controls.description"
+          placeholder="Description de la formation" rows="3"></textarea>
+      </mat-form-field>
+
+      <div class="d-flex flex-row column-gap-2">
+        <mat-form-field class="full-width" appearance="fill">
+          <mat-label>Organisme</mat-label>
+          <input type="text" matInput [formControl]="formControl.controls.organisme"
+            placeholder="Ex. OpenClassrooms">
+        </mat-form-field>
+
+        <mat-form-field class="full-width" appearance="fill">
+          <mat-label>Lieu</mat-label>
+          <input type="text" matInput [formControl]="formControl.controls.lieu"
+            placeholder="Ex. Paris">
+        </mat-form-field>
+      </div>
+
+      <div class="d-flex flex-row column-gap-2">
+        <mat-form-field class="full-width" appearance="fill">
+          <mat-label>Date début *</mat-label>
+          <input type="date" matInput [formControl]="formControl.controls.dateDebut" required>
+        </mat-form-field>
+
+        <mat-form-field class="full-width" appearance="fill">
+          <mat-label>Date fin *</mat-label>
+          <input type="date" matInput [formControl]="formControl.controls.dateFin" required>
+        </mat-form-field>
+      </div>
+
+      @if (isDateRangeInvalid()) {
+        <mat-error style="font-size: 0.8em; margin-bottom: 10px;">
+          La date de fin doit être supérieure ou égale à la date de début
+        </mat-error>
+      }
+
+      <div class="d-flex flex-row column-gap-2">
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Type de formation</mat-label>
+          <mat-select [formControl]="formControl.controls.typeFormation">
+            @for (type of typeOptions; track type.value) {
+              <mat-option [value]="type.value">{{ type.label }}</mat-option>
+            }
+          </mat-select>
+          @if (formControl.controls.typeFormation.hasError('required')) {
+            <mat-error>Le type de formation est <strong>obligatoire</strong></mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Statut</mat-label>
+          <mat-select [formControl]="formControl.controls.statut">
+            @for (s of statutOptions; track s.value) {
+              <mat-option [value]="s.value">{{ s.label }}</mat-option>
+            }
+          </mat-select>
+          <mat-hint align="start" style="font-size: 0.75em; color: #666;">
+            Statut mis à jour automatiquement selon les dates
+          </mat-hint>
+          @if (formControl.controls.statut.hasError('required')) {
+            <mat-error>Le statut est <strong>obligatoire</strong></mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      @if (consultantList.length > 0) {
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Participants (consultants)</mat-label>
+          <mat-select [formControl]="formControl.controls.participantIds" multiple>
+            @for (consultant of consultantList; track consultant.id) {
+              <mat-option [value]="consultant.id">{{ consultant.fullName }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      }
+
+      <mat-dialog-actions align="end">
+        <div class="d-flex">
+          <button mat-raised-button type="button" style="background-color: var(--omnibase-error);" (click)="onCancel()">
+            <span style="color: var(--omnibase-white);">Annuler</span>
+          </button>
+          <button mat-raised-button type="submit" style="background-color: var(--omnibase-primary);" class="me-2">
+            <span style="color: var(--omnibase-white);">Enregistrer</span>
+            @if (isLoading) {
+              <mat-icon><mat-spinner color="primary" diameter="20"></mat-spinner></mat-icon>
+            }
+          </button>
+        </div>
+      </mat-dialog-actions>
+
+    </mat-dialog-content>
+  </div>
+
+</form>

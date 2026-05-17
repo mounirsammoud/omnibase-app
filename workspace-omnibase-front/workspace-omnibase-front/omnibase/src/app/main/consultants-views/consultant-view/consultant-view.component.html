@@ -1,0 +1,203 @@
+<div class="d-flex flex-column w-100">
+  <!-- Profile header -->
+  <div class="d-flex flex-row general-info">
+    <div [style.width.%]="25" class="d-flex flex-column">
+      <div [style.width.%]="100" class="d-flex justify-content-center align-items-center">
+        @if (photo) {
+          <img class="avatar" [src]="photo" alt="profile-img" (error)="photo=null">
+        } @else {
+          <div class="avatar initials-avatar">
+            {{ userSelected?.firstName | initials: userSelected?.lastName }}
+          </div>
+        }
+      </div>
+    </div>
+    <div [style.width.%]="75" class="d-flex flex-column justify-content-center align-items-center">
+      <div [style.width.%]="100">
+        <h2 class="name">{{userSelected?.fullName}}</h2>
+      </div>
+      <div [style.width.%]="100">
+        <span class="label">Email: </span>
+        <span>{{userSelected?.email}}</span>
+      </div>
+      <div [style.width.%]="100">
+        <span class="label">Portable: </span>
+        <span>{{userSelected?.portable}}</span>
+      </div>
+      <div [style.width.%]="100">
+        <span class="label">Adresse: </span>
+        <span>{{userSelected?.address?.street}}</span>
+      </div>
+      <div [style.width.%]="100">
+        <span class="label">Client(s): </span>
+        @if (userSelected?.clients) {
+          <span>
+            @for (client of userSelected?.clients; track client; let i = $index) {
+              <span>
+                <span class="client" routerLink="/clients/{{client.id}}">{{client.name}}</span>
+                @if (i != clients.length-1) { <span>,</span> }
+              </span>
+            }
+          </span>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab navigation -->
+  <div class="tabs-nav">
+    <button class="tab-btn" [class.active]="activeTab === 'skills'" (click)="setActiveTab('skills')">
+      <mat-icon>star</mat-icon> Compétences
+    </button>
+    <button class="tab-btn" [class.active]="activeTab === 'formations'" (click)="setActiveTab('formations')">
+      <mat-icon>school</mat-icon> Formations
+    </button>
+    <button class="tab-btn" [class.active]="activeTab === 'certifications'" (click)="setActiveTab('certifications')">
+      <mat-icon>verified</mat-icon> Certifications
+    </button>
+  </div>
+
+  <!-- TAB: Skills -->
+  @if (activeTab === 'skills') {
+    <div class="d-flex flex-column content">
+      <div class="d-flex flex-row header-row">
+        <div [style.width.%]="60" class="d-flex justify-content-start align-items-center">Technologie</div>
+        <div [style.width.%]="40" class="d-flex justify-content-center align-items-center">Compétence</div>
+      </div>
+      @for (userSkill of userSelected?.userSkills; track userSkill; let i = $index) {
+        <div class="d-flex flex-column row justify-content-center" [ngClass]="i%2===0 ? 'even': 'odd'">
+          <div class="d-flex flex-row">
+            <div [style.width.%]="60" class="d-flex justify-content-start align-items-center">
+              {{userSkill?.skill?.name}}
+            </div>
+            <div [style.width.%]="40" class="d-flex justify-content-center align-items-center">
+              <app-star-rating [rating]="userSkill?.rating" [starCount]="5" [color]="'accent'"
+                (ratingUpdated)="onRatingChanged($event)">
+              </app-star-rating>
+            </div>
+          </div>
+        </div>
+      }
+      @if (!userSelected?.userSkills?.length) {
+        <div class="empty-state">Aucune compétence enregistrée.</div>
+      }
+    </div>
+  }
+
+  <!-- TAB: Formations -->
+  @if (activeTab === 'formations') {
+    <div class="tab-content">
+      <div class="tab-toolbar">
+        <h3 class="tab-title"><mat-icon>school</mat-icon> Formations du consultant</h3>
+        <button mat-raised-button class="btn-add" (click)="openAddFormation()">
+          <mat-icon>add</mat-icon> Ajouter une formation
+        </button>
+      </div>
+
+      @if (formationsLoading) {
+        <div class="loading-state"><mat-spinner diameter="32"></mat-spinner></div>
+      } @else if (formations.length === 0) {
+        <div class="empty-state">Aucune formation pour ce consultant.</div>
+      } @else {
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Titre</th>
+              <th>Type</th>
+              <th>Organisme</th>
+              <th>Date début</th>
+              <th>Date fin</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (f of formations; track f.id) {
+              <tr>
+                <td><strong>{{f.titre}}</strong></td>
+                <td>{{f.typeFormation || '—'}}</td>
+                <td>{{f.organisme || '—'}}</td>
+                <td>{{f.dateDebut | date:'dd/MM/yyyy'}}</td>
+                <td>{{f.dateFin | date:'dd/MM/yyyy'}}</td>
+                <td>
+                  <span class="statut-badge" [ngClass]="getStatutClass(f.statut || '')">
+                    {{f.statut}}
+                  </span>
+                </td>
+                <td class="actions-cell">
+                  <button mat-icon-button title="Modifier" (click)="openEditFormation(f)">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  @if (f.statut === 'TERMINEE') {
+                    <button mat-icon-button title="Générer certification" class="btn-cert" (click)="generateCertificationFromFormation(f)">
+                      <mat-icon>verified</mat-icon>
+                    </button>
+                  }
+                  <button mat-icon-button title="Supprimer" class="btn-delete" (click)="deleteFormation(f)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  }
+
+  <!-- TAB: Certifications -->
+  @if (activeTab === 'certifications') {
+    <div class="tab-content">
+      <div class="tab-toolbar">
+        <h3 class="tab-title"><mat-icon>verified</mat-icon> Certifications du consultant</h3>
+        <button mat-raised-button class="btn-add" (click)="openAddCertification()">
+          <mat-icon>add</mat-icon> Ajouter une certification
+        </button>
+      </div>
+
+      @if (certificationsLoading) {
+        <div class="loading-state"><mat-spinner diameter="32"></mat-spinner></div>
+      } @else if (certifications.length === 0) {
+        <div class="empty-state">Aucune certification pour ce consultant.</div>
+      } @else {
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Organisme</th>
+              <th>Date d'obtention</th>
+              <th>Date d'expiration</th>
+              <th>Formation liée</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of certifications; track c.id) {
+              <tr>
+                <td><strong>{{c.nom}}</strong></td>
+                <td>{{c.organisme || '—'}}</td>
+                <td>{{c.dateObtention | date:'dd/MM/yyyy'}}</td>
+                <td>{{c.dateExpiration ? (c.dateExpiration | date:'dd/MM/yyyy') : '—'}}</td>
+                <td>{{c.formationTitre || '—'}}</td>
+                <td>
+                  <span class="statut-badge" [ngClass]="getStatutClass(c.statut || '')">
+                    {{c.statut}}
+                  </span>
+                </td>
+                <td class="actions-cell">
+                  <button mat-icon-button title="Modifier" (click)="openEditCertification(c)">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button mat-icon-button title="Supprimer" class="btn-delete" (click)="deleteCertification(c)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  }
+</div>

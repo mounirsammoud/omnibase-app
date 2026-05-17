@@ -1,0 +1,322 @@
+.outer-kpi-wrapper {
+    height: 20rem;
+    overflow-x: auto;
+    margin-bottom: -20rem;
+    margin-right: 0.3125rem !important;
+}
+
+.kpi-item-wrapper {
+    display: flex;
+    flex-direction: row;
+    width: fit-content;
+    width: min-content;
+}
+
+.kpi-item-wrapper .kpi-item {
+    min-width: 14rem;
+    max-width: 18rem;
+}
+
+.kpi-item {
+    background-color: #fff;
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    color: #666;
+    margin: 1rem 0.5rem;
+    padding: 1rem;
+    box-shadow: 0 0 1px #000 20, 0 1px 3px #000 33 !important;
+    position: relative;
+    width: 100%;
+}
+
+.kpi-item .kpi-item-title {
+    font-weight: 500;
+    font-size: 18px !important;
+    color: #445d7b;
+    margin-bottom: 10px;
+    padding-right: 60px;
+    display: block;
+    width: 100%;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.kpi-item .kpi-item-title.text-nowrap {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    width: 100%;
+}
+
+.kpi-item .kpi-item-title.text-nowrap:hover {
+    overflow: visible;
+    background-color: #333;
+    width: auto;
+    z-index: 999;
+}
+
+.kpi-item .kpi-item-value {
+    font-size: 3rem !important;
+    font-weight: 400;
+    margin-top: 0.5rem;
+}
+
+.kpi-item .kpi-item-more {
+    font-size: 1rem !important;
+    font-weight: 400;
+    color: #999;
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.kpi-item .kpi-item-more:hover {
+    transform: scale(1.1);
+    filter: brightness(0.9);
+}
+
+.kpi-item.recap {
+    margin: 0rem 0rem 2rem 0rem;
+}
+
+.kpi-item.recap .kpi-item-value {
+    font-size: 2.8rem !important;
+    margin-top: 0.5rem;
+    font-weight: 700;
+    /*color: #fff;*/
+    color: #445d7b;
+    margin-bottom: 7px;
+}
+
+.kpi-item.recap .kpi-item-more {
+    color: #eee;
+}
+
+.kpi-item.recap .kpi-item-more:hover {
+    color: #666;
+}
+
+.kpi-item.recap.dark {
+    background-color: #333;
+    color: #fff;
+    box-shadow: 0 0 1px #000 20, 0 1px 3px #000 3 !important;
+    border: #fff solid;
+}
+
+.kpi-item.recap.orange {
+    background-color: #a66226;
+    color: #fff;
+    box-shadow: 0 0 1px #000 20, 0 1px 3px #000 3 !important;
+    border: #fff solid;
+}
+
+.kpi-item.recap.purple {
+    background-color: #472e70;
+    color: #fff;
+    box-shadow: 0 0 1px #000 20, 0 1px 3px #000 3 !important;
+    border: #fff solid;
+}
+
+.kpi-item.recap.blue {
+    background-color: #2a396d;
+    color: #fff;
+    box-shadow: 0 0 1px #000 20, 0 1px 3px #000 3 !important;
+    border: #fff solid;
+}
+
+.kpi-item.recap.green {
+    background-color: #1a3f2d;
+    color: #fff;
+    box-shadow: 0 0 1px #000 20, 0 1px 3px #000 3 !important;
+    border: #fff solid;
+}
+
+.kpi-item.recap.yellow {
+    background-color: #907606;
+    color: #fff;
+    box-shadow: 0 0 1px #000 20, 0 1px 3px #000 3 !important;
+    border: #fff solid;
+}
+
+.kpi-item.recap.red {
+    background-color: #ff2a00;
+    color: #fff;
+    box-shadow: 0 0 1px #000 20, 0 1px 3px #000 3 !important;
+    border: #fff solid;
+}
+
+.kpi-item.recap.grey {
+    background-color: #f8f9fa;
+    color: #445d7b;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+    border: 1px solid #e9ecef;
+}
+
+.kpi-item.recap.black {
+    background-color: #333;
+    color: #fff;
+    box-shadow: 0 0 1px #000 20, 0 1px 3px #000 3 !important;
+    border: #fff solid;
+}
+
+.kpi-item.recap.buedeg {
+    background-color: #5a7eab;
+    color: #fff;
+    box-shadow: 0 0 1px #000 20, 0 1px 3px #000 3 !important;
+    border: #fff solid;
+}
+
+
+
+.kpi-item.orange {
+    border-left: 3px solid #ff7900;
+}
+
+.kpi-item.green {
+    border-left: 3px solid #50be87;
+}
+
+.kpi-item.red {
+    border-left: 3px solid #f06559;
+}
+
+.kpi-item.blue {
+    border-left: 3px solid #4bb4e6;
+}
+
+.kpi-item.purple {
+    border-left: 3px solid #a885d8;
+}
+
+.kpi-item.yellow {
+    border-left: 3px solid #ffd200;
+}
+
+.kpi-item.grey {
+    border: 2px solid #f1f0f0;
+    border-bottom-width: 2px;
+    border-bottom-color: #6e85a1;
+}
+
+
+
+
+
+
+
+
+
+.kpi-item.black {
+    border-left: 3px solid #333;
+}
+
+.kpi-item.brown {
+    border-left: 3px solid #633f1b;
+}
+
+.kpi-item.pink {
+    border-left: 3px solid #ffb4e6;
+}
+
+
+.svg-circleplus {
+    height: 32px;
+    width: 32px;
+    stroke: #ffffff;
+    background-color: #445d7b;
+    border-radius: 50%;
+    padding: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.kpi-content {
+    gap: 0em;
+    justify-content: center;
+    background-color: #fdfdfd;
+}
+
+.kpi-dc {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+}
+
+
+.custom-card {
+    display: flex;
+    flex-flow: column;
+    justify-items: center;
+    border: 1px solid #dbdbdb;
+    background: #fff;
+    box-shadow: 0 0 1px #000 20, 0 1px 3px #000 3 !important;
+    z-index: 1;
+    line-height: 1;
+    width: 100%;
+}
+
+.custom-card.purple {
+    background-color: #492191;
+    color: #fff;
+}
+
+.custom-card.blue {
+    background-color: #4bb4e6;
+    color: #fff;
+}
+
+.custom-card .custom-card-header {
+    display: flex;
+    flex-flow: row;
+    align-items: center !important;
+    align-content: center !important;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0.7rem;
+    border-bottom: 1px solid #ccc;
+    background-color: #f8f8f8;
+    z-index: 1;
+}
+
+.custom-card .custom-card-header p {
+    margin-bottom: 0;
+}
+
+.custom-card .custom-card-header .details {
+    font-weight: 400;
+    font-size: 0.8rem;
+    color: #9b9da5;
+    margin-top: 0.1rem;
+}
+
+.gap-1em {
+    gap: 1em;
+}
+
+.gap-2em {
+    gap: 2em;
+}
+
+.gap-3em {
+    gap: 3em;
+}
+
+.padding-content {
+    padding: 0px 80px 0px 80px;
+}
+
+
+
+#myPieChart .highcharts-legend {
+    max-height: 100px; /* ou la hauteur que vous souhaitez */
+    overflow-y: auto;
+}

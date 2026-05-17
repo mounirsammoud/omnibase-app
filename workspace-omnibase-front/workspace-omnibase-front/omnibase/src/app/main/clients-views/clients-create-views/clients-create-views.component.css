@@ -1,0 +1,69 @@
+.custom-file-upload {
+    border: 1px solid #ccc;
+    width: 30%;
+    height: 190px;
+}
+
+/*
+.full-width {
+    width: 260px !important;
+}
+*/
+.mat-elevation-z8 {
+    box-shadow: none !important
+}
+
+.middle-width{
+    width: 20em;
+}
+
+.load-upload-img {
+    width: 95%;
+    height: 100%;
+    border-radius: 7em;
+  }
+
+  .text-label {
+    text-align: center;
+}
+.form-width{
+    width: 100%;
+}
+
+.responsive-table {
+    width: 100%;
+  }
+  
+  /* Style des en-têtes de colonnes */
+  .responsive-table th {
+    background-color: #d1dced;
+    color: #445d7b;
+    border: none;
+    padding: 8px;
+    text-align: left;
+  }
+  
+  
+   /* Style des cellules de données */
+  .responsive-table td{
+    border: none;
+    text-align: left; 
+    vertical-align: middle;
+    color: #445d7b;
+  } 
+
+  .odd {
+    background: #eaeef4;
+  }
+  
+  .even {
+    background: #ffffff;
+  }
+
+  .modal-header {
+    border-bottom: 1px solid #e5e5e5 !important;
+  }
+
+  .padding-top-24 {
+    padding-top: 24px !important;
+  }

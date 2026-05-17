@@ -1,0 +1,58 @@
+<form  (ngSubmit)="onSubmit()">
+  <div class="container">
+    <div class="left-column">
+      <div class="left-card left-card-center">
+        <div class="d-flex flex-column" align="center">
+          <div class="margin-bottom-50">
+            <span style="color: #777474 !important; font-weight: 300; font-size: 35px; ">Bienvenue sur</span>
+            <br /><br />
+            <span style="color: #777474 !important; font-weight: 600; font-size: 45px;"><strong>O</strong>mnibase</span>
+          </div>
+          <mat-form-field appearance="fill" class="custom-mat-form-field margin-bottom-10">
+            <mat-label>Email</mat-label>
+            <input matInput [formControl]="formControl.controls.email" [errorStateMatcher]="matcher"
+              placeholder="Ex. alacherif@omnilog.fr" type="email">
+              @if (formControl.controls.email.hasError('required')) {
+                <mat-error>
+                  L'email est <strong>obligatoire</strong>
+                </mat-error>
+              }
+              @if (formControl.controls.email.hasError('pattern')) {
+                <mat-error>
+                  email <strong>non valide</strong>
+                </mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="fill" class="custom-mat-form-field margin-bottom-10">
+              <mat-label>Mot de passe</mat-label>
+              <input class="custom-field-input" matInput [formControl]="formControl.controls.password"
+                [errorStateMatcher]="matcher" [type]="hidePassword ? 'password' : 'text'">
+
+                <div mat-icon-button matSuffix (click)="togglePasswordVisibility()" [attr.aria-label]="'Hide password'"
+                  [attr.aria-pressed]="hidePassword" style="cursor: pointer;">
+                  <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+                </div>
+
+
+                @if (formControl.controls.password.hasError('required')) {
+                  <mat-error>
+                    Le mot de passe est <strong>obligatoire</strong>
+                  </mat-error>
+                }
+              </mat-form-field>
+
+              <button mat-raised-button style="background-color: var(--omnibase-primary);">
+                <span style="color: #fff !important;">Se connecter </span>
+                @if (isLoading) {
+                  <mat-icon><mat-spinner color="primary" diameter="20">
+                    trending_flat
+                  </mat-spinner></mat-icon>
+                }
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="right-column"></div>
+      </div>
+    </form>

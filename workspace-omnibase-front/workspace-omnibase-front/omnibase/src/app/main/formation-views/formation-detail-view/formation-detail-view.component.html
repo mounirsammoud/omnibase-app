@@ -1,0 +1,98 @@
+<div class="d-flex flex-column w-100">
+
+  @if (isLoading) {
+    <div class="align-center">
+      <mat-icon><mat-spinner color="primary" diameter="30"></mat-spinner></mat-icon>
+    </div>
+  }
+
+  @if (formation && !isLoading) {
+    <div class="d-flex flex-row general-info">
+
+      <div class="d-flex flex-column" style="width: 100%;">
+        <div class="d-flex flex-row margin-bottom-5">
+          <mat-icon class="mat-home-icon">school</mat-icon>
+          <h2>Formation | <span>{{ formation.titre }}</span></h2>
+
+          @if (formation.statut === 'TERMINEE') {
+            <button style="margin-left: auto; background-color: var(--omnibase-custom-buttom-color);"
+              mat-button color="primary" (click)="onGenerateCertification()" title="Générer une certification">
+              <mat-icon style="color: var(--omnibase-custom-text-color);">verified</mat-icon>
+              <span style="color: var(--omnibase-custom-text-color);">Générer une certification</span>
+            </button>
+          }
+        </div>
+
+        <mat-accordion multi="true" class="panels">
+          <mat-expansion-panel [expanded]="true">
+            <mat-expansion-panel-header>
+              <mat-panel-title>Informations générales</mat-panel-title>
+            </mat-expansion-panel-header>
+
+            <div class="d-flex flex-column detail-grid">
+              <div class="detail-row">
+                <span class="label">Organisme :</span>
+                <span>{{ formation.organisme || '-' }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">Lieu :</span>
+                <span>{{ formation.lieu || '-' }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">Date début :</span>
+                <span>{{ formation.dateDebut || '-' }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">Date fin :</span>
+                <span>{{ formation.dateFin || '-' }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">Type :</span>
+                <span class="chip" style="background:#445d7b; color: white;">{{ getTypeLabel(formation.typeFormation) }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">Statut :</span>
+                <span class="chip" style="background:#3a7d44; color: white;">{{ getStatutLabel(formation.statut) }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">Description :</span>
+                <span>{{ formation.description || '-' }}</span>
+              </div>
+            </div>
+          </mat-expansion-panel>
+
+          @if (formation.participants && formation.participants.length > 0) {
+            <mat-expansion-panel>
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  Participants
+                  <span class="chip mr-5" [ngStyle]="{'background': '#fff'}">&nbsp;&nbsp;{{ formation.participants.length }}</span>
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+
+              <div class="d-flex flex-column" style="width: 100%;">
+                <div class="d-flex flex-row header-row">
+                  <div style="width: 40%;">Nom</div>
+                  <div style="width: 40%;">Email</div>
+                </div>
+                @for (p of formation.participants; track p.id; let i = $index) {
+                  <div class="d-flex flex-row" [ngClass]="i%2===0 ? 'even' : 'odd'">
+                    <div style="width: 40%;">{{ p.fullName }}</div>
+                    <div style="width: 40%;">{{ p.email }}</div>
+                  </div>
+                }
+              </div>
+            </mat-expansion-panel>
+          }
+        </mat-accordion>
+      </div>
+    </div>
+  }
+
+  @if (!formation && !isLoading) {
+    <div class="d-flex" style="justify-content:center; margin-top: 20px;">
+      Aucune formation trouvée.
+    </div>
+  }
+
+</div>

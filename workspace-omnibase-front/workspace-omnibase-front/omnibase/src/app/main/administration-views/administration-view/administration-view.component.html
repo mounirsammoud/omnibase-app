@@ -1,0 +1,140 @@
+<div class="d-flex flex-column w-100">
+  <div class="d-flex flex-row general-info">
+    <!-- Colonne 1 : Logo -->
+    <div [style.width.%]="33" class="d-flex flex-column align-items-center">
+      @if (logo && logo !== 'assets/images/default-user.jpg') {
+        <img [src]="logo" class="logo avatar" alt="profile-img" (error)="logo=null">
+      } @else {
+        <div class="avatar initials-avatar detail-avatar">
+          {{ employeeSelected?.nom | initials: employeeSelected?.prenoms }}
+        </div>
+      }
+    </div>
+
+
+    <!-- Colonne 2 : Infos Client -->
+    <div [style.width.%]="33" class="d-flex flex-column align-items-center">
+      <div [style.width.%]="100">
+        <h2 class="name">
+          {{employeeSelected?.name}}
+        </h2>
+      </div>
+      <div [style.width.%]="100">
+        <span class="label">
+          Prenoms:
+        </span>
+        <span>
+          {{employeeSelected?.prenoms}}
+        </span>
+      </div>
+      <div [style.width.%]="100">
+        <span class="label">
+          Fonction:
+        </span>
+        <span>
+          {{employeeSelected?.function?.name}}
+        </span>
+      </div>
+      <div [style.width.%]="100">
+        <span class="label">
+          Email:
+        </span>
+        <span>
+          {{employeeSelected?.email}}
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="d-flex flex-column content">
+    <mat-accordion multi="true" class="panels">
+      <mat-expansion-panel [expanded]="true">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            Consultants suivis
+            <span class="chip mr-5" [ngStyle]="{'background': '#fff'}">&nbsp;&nbsp;{{employeeSelected?.consultantsSuivis?.length
+            > 0 ? employeeSelected?.consultantsSuivis?.length : 0}}</span>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="d-flex flex-column" style="width: 100%;">
+          <div class="d-flex flex-row header-row">
+            <div [style.width.%]="20" class="d-flex justify-content-center align-items-center">
+              Prénom & Nom
+            </div>
+            <div [style.width.%]="20" class="d-flex justify-content-center align-items-center">
+              Email
+            </div>
+            <div [style.width.%]="20" class="d-flex justify-content-center align-items-center">
+              Téléphone
+            </div>
+          </div>
+          @for (consultant of employeeSelected?.consultantsSuivis; track consultant; let i = $index) {
+            <div class="d-flex flex-column row justify-content-center"
+              [ngClass]="i%2===0 ? 'even': 'odd'">
+              <div class="d-flex flex-row">
+                <div [style.width.%]="20" class="d-flex justify-content-center align-items-center">
+                  {{consultant?.firstName}} {{consultant.lastName}}
+                </div>
+                <div [style.width.%]="20" class="d-flex justify-content-center align-items-center">
+                  {{consultant.email}}
+                </div>
+                <div [style.width.%]="20" class="d-flex justify-content-center align-items-center">
+                  {{consultant.portable}}
+                </div>
+              </div>
+            </div>
+          }
+          @if (employeeSelected?.consultantsSuivis?.length  == 0 || !employeeSelected?.consultantsSuivis) {
+            <div class="d-flex"
+              style="justify-content:center; margin-top: 10px;">
+              Aucune donnée
+            </div>
+          }
+        </div>
+      </mat-expansion-panel>
+
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            Clients
+            <span class="chip mr-5" [ngStyle]="{'background': '#fff'}">&nbsp;&nbsp;{{employeeSelected?.clients?.length >
+            0 ? employeeSelected?.clients?.length : 0}}</span>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="d-flex flex-column" style="width: 100%;">
+          <div class="d-flex flex-row header-row">
+            <div [style.width.%]="20" class="d-flex justify-content-center align-items-center">
+              Nom Client
+            </div>
+            <div [style.width.%]="20" class="d-flex justify-content-center align-items-center">
+              Téléphone
+            </div>
+          </div>
+          @for (contact of employeeSelected?.clients; track contact; let i = $index) {
+            <div class="d-flex flex-column row justify-content-center"
+              [ngClass]="i%2===0 ? 'even': 'odd'">
+              <div class="d-flex flex-row">
+                <div [style.width.%]="20" class="d-flex justify-content-center align-items-center">
+                  {{contact.name}}
+                </div>
+                <div [style.width.%]="20" class="d-flex justify-content-center align-items-center">
+                  {{contact.phone}}
+                </div>
+              </div>
+            </div>
+          }
+          @if (employeeSelected?.clients?.length  == 0 || !employeeSelected?.clients) {
+            <div class="d-flex"
+              style="justify-content:center; margin-top: 10px;">
+              Aucune donnée
+            </div>
+          }
+        </div>
+      </mat-expansion-panel>
+
+    </mat-accordion>
+  </div>
+</div>

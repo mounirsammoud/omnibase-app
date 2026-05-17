@@ -1,0 +1,8 @@
+<div class="" role="main">
+  <router-outlet></router-outlet>
+</div>
+@if (loadingRoute) {
+  <div class="spin">
+    <mat-spinner [diameter]="30"></mat-spinner>
+  </div>
+}

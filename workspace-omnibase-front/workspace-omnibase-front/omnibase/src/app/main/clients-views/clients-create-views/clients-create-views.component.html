@@ -1,0 +1,261 @@
+<form (ngSubmit)="onSubmit()">
+
+  <div class="modal-header d-flex flex-row ">
+    <h2 mat-dialog-title class="modal-header-h2">{{useForEdit ? 'Modification des informations du client' :
+    'Création d\'un client'}}</h2>
+    <button mat-dialog-close mat-button style="margin-left: auto; color: #445d7b;">X</button>
+  </div>
+
+  <div class="d-flex flex-row column-gap-3 padding-top-24">
+    <label style="border-radius: 10em;" for="file-upload" title="Choisir image du consultant"
+      class="d-flex flex-column custom-file-upload text-label cursor bg-img-light col-form-label">
+      @if (imageData) {
+        <img [src]="imageData" class="load-upload-img" alt="profile-img"
+          title="Image du client" />
+      }
+      @if (!imageData) {
+        <span class="text-center">Cliquer pour choisir le logo du client</span>
+      }
+      <input id="file-upload" (change)="processFilePhoto($event)" type="file" accept="image/png, image/jpeg"
+        style="display: none;" />
+      </label>
+
+      <div class="d-flex flex-column" style="width: 100%;">
+        <div class="d-flex flex-column margin-bottom-10">
+          <span class="text-sm">Identification</span>
+          <span class="site-titre" style="margin-top: 3px;">Informations relatives au client.</span>
+        </div>
+        <table class="form-width table-form">
+          <tr>
+            <td>
+              <mat-form-field class="middle-width" appearance="fill">
+                <mat-label>Nom</mat-label>
+                <input type="text" matInput [formControl]="formControl.controls.name"
+                  [errorStateMatcher]="matcher" placeholder="Ex. Ala">
+                  @if (formControl.controls.name.hasError('required')) {
+                    <mat-error>
+                      Le nom du client est <strong>obligatoire</strong>
+                    </mat-error>
+                  }
+                </mat-form-field>
+              </td>
+              <td>
+                <mat-form-field class="middle-width" appearance="fill">
+                  <mat-label>Téléphone</mat-label>
+                  <input type="tel" matInput [formControl]="formControl.controls.phone"
+                    [errorStateMatcher]="matcher" placeholder="Ex. 0798765456">
+                    @if (formControl.controls.phone.hasError('required')) {
+                      <mat-error>
+                        Le téléphone du client est <strong>obligatoire</strong>
+                      </mat-error>
+                    }
+                  </mat-form-field>
+                </td>
+              </tr>
+            </table>
+
+            <div class="d-flex flex-column margin-bottom-10">
+              <span class="text-sm">Contacts Omnilog</span>
+              <span class="site-titre" style="margin-top: 3px;">Informations relatives aux Commerciaux de
+              omnilog.</span>
+            </div>
+
+            <mat-form-field class="full-width" appearance="fill">
+              <mat-label>Commercial</mat-label>
+              <mat-select [formControl]="formControl.controls.commercial" multiple>
+                @for (commercial of commercials; track commercial) {
+                  <mat-option
+                  [value]="commercial?.id">{{commercial?.fullName}}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <div class="d-flex flex-column margin-bottom-10">
+              <span class="text-sm">Adresses Client</span>
+              <span class="site-titre" style="margin-top: 3px;">Informations relatives aux adresses du client.</span>
+              @if (addressError) {
+                <mat-error style="font-size: 75%;">
+                  Veuillez renseigner le(s) adresses du client
+                </mat-error>
+              }
+            </div>
+
+
+            <div class="d-flex flex-row margin-bottom-10 column-gap-3" style="flex-wrap: wrap">
+              <table class="form-width table-for">
+                <tr>
+                  <td>
+                    <mat-form-field class="full-width" appearance="fill">
+                      <mat-label>Street</mat-label>
+                      <input type="text" matInput [formControl]="formControl.controls.street"
+                        [errorStateMatcher]="matcher" placeholder="Ex. 7 Square">
+                        @if (formControl.controls.street.hasError('required')) {
+                          <mat-error>
+                            Le nom du client est <strong>obligatoire</strong>
+                          </mat-error>
+                        }
+                      </mat-form-field>
+                    </td>
+                    <td>
+                      <mat-form-field class="full-width" appearance="fill">
+                        <mat-label>City</mat-label>
+                        <input type="text" matInput [formControl]="formControl.controls.city"
+                          [errorStateMatcher]="matcher" placeholder="Ex. Lyon">
+                          @if (formControl.controls.city.hasError('required')) {
+                            <mat-error>
+                              Le nom du client est <strong>obligatoire</strong>
+                            </mat-error>
+                          }
+                        </mat-form-field>
+                      </td>
+                      <td>
+                        <mat-form-field class="full-width" appearance="fill">
+                          <mat-label>ZipCode</mat-label>
+                          <input type="text" matInput [formControl]="formControl.controls.zipCode"
+                            [errorStateMatcher]="matcher" placeholder="Ex. 69007">
+                            @if (formControl.controls.zipCode.hasError('required')) {
+                              <mat-error>
+                                Le nom du client est <strong>obligatoire</strong>
+                              </mat-error>
+                            }
+                          </mat-form-field>
+                        </td>
+                        <td>
+                            <button type="button" mat-mini-fab color="secondary" style="position: relative;
+                            top: -8px" (click)="addAddress()">
+                            <mat-icon>add</mat-icon>
+                          </button>
+                        </td>
+                      </tr>
+                    </table>
+                  </div>
+                  <div class="d-flex flex-column margin-bottom-10">
+                    <table class="responsive-table">
+                      <thead>
+                        <tr>
+                          <th [style.width.%]="50"><span>Addresse</span></th>
+                          <th [style.width.%]="20" style="text-align: center;"><span>Ville</span></th>
+                          <th [style.width.%]="20" style="text-align: center;"><span>Code Postal</span></th>
+                          <th [style.width.%]="10" style="text-align: center;"><span></span></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (address of addresses; track address; let i = $index) {
+                          <tr [ngClass]="i%2===0 ? 'even': 'odd'">
+                            <td>
+                              {{address.street}}
+                            </td>
+                            <td>
+                              {{address.city}}
+                            </td>
+                            <td>
+                              {{address.zipCode}}
+                            </td>
+                            <td>
+                              <button title="Supprimer une adresse" mat-button
+                                (click)="onDeleteAdress(address)"><mat-icon color="warn">delete</mat-icon></button>
+                              </td>
+                            </tr>
+                          }
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="d-flex flex-column margin-bottom-10">
+                      <span class="text-sm">Contacts Client</span>
+                      <span class="site-titre" style="margin-top: 3px;">Informations relatives aux contacts du client.</span>
+                      @if (contactError) {
+                        <mat-error style="font-size: 75%;">
+                          Veuillez renseigner le(s) contacts du client
+                        </mat-error>
+                      }
+                    </div>
+
+
+                    <div class="d-flex flex-row margin-bottom-10 column-gap-3" style="flex-wrap: wrap">
+                      <table class="form-width table-for">
+                        <tr>
+                          <td>
+                            <mat-form-field class="full-width" appearance="fill">
+                              <mat-label>Nom et Prenom </mat-label>
+                              <input type="text" matInput [formControl]="formControl.controls.firstName"
+                                [errorStateMatcher]="matcher" placeholder="">
+                                @if (formControl.controls.firstName.hasError('required')) {
+                                  <mat-error>
+                                    Le nom du contact est <strong>obligatoire</strong>
+                                  </mat-error>
+                                }
+                              </mat-form-field>
+                            </td>
+                            <td>
+                              <mat-form-field class="full-width" appearance="fill">
+                                <mat-label>Email</mat-label>
+                                <input type="text" matInput [formControl]="formControl.controls.email"
+                                  [errorStateMatcher]="matcher" placeholder="">
+                                  @if (formControl.controls.email.hasError('required')) {
+                                    <mat-error>
+                                      L'email du contact est <strong>obligatoire</strong>
+                                    </mat-error>
+                                  }
+                                </mat-form-field>
+                              </td>
+                              <td>
+                                <mat-form-field class="full-width" appearance="fill">
+                                  <mat-label>Téléphone</mat-label>
+                                  <input type="text" matInput [formControl]="formControl.controls.phoneNumber"
+                                    [errorStateMatcher]="matcher" placeholder="Ex. 0788998877">
+                                    @if (formControl.controls.phoneNumber.hasError('required')) {
+                                      <mat-error>
+                                        Le téléphone du contact est <strong>obligatoire</strong>
+                                      </mat-error>
+                                    }
+                                  </mat-form-field>
+                                </td>
+                                <td>
+                            <button type="button" mat-mini-fab color="secondary" style="position: relative;
+                            top: -8px" (click)="addContact()">
+                                    <mat-icon>add</mat-icon>
+                                  </button>
+                                </td>
+                              </tr>
+                            </table>
+                          </div>
+                          <div class="d-flex flex-column margin-bottom-10">
+                            <table class="responsive-table">
+                              <thead>
+                                <tr>
+                                  <th [style.width.%]="50"><span>Nom et Prenom</span></th>
+                                  <th [style.width.%]="20" style="text-align: center;"><span>Email</span></th>
+                                  <th [style.width.%]="20" style="text-align: center;"><span>Téléphone</span></th>
+                                  <th [style.width.%]="10" style="text-align: center;"><span></span></th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                @for (contact of contacts; track contact; let i = $index) {
+                                  <tr [ngClass]="i%2===0 ? 'even': 'odd'">
+                                    <td>
+                                      {{contact.firstName}}
+                                    </td>
+                                    <td>
+                                      {{contact.email}}
+                                    </td>
+                                    <td>
+                                      {{contact.phone}}
+                                    </td>
+                                    <td>
+                                      <button title="Supprimer un contact" mat-button
+                                        (click)="onDeleteContact(contact)"><mat-icon color="warn">delete</mat-icon></button>
+                                      </td>
+                                    </tr>
+                                  }
+                                </tbody>
+                              </table>
+                            </div>
+                            <mat-dialog-actions align="end">
+                              <div class="d-flex">
+                                <button mat-raised-button style="background-color: var(--omnibase-error);"  mat-dialog-close><span style="color: var(--omnibase-white);">Fermer</span></button>
+                                <button  mat-raised-button style="background-color: var(--omnibase-primary);" class="me-2 "><span style="color: var(--omnibase-white);">Enregistrer</span></button>
+                              </div>
+                            </mat-dialog-actions>
+                          </div>
+                        </div>
+                      </form>

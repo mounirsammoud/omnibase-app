@@ -1,0 +1,112 @@
+<div class="d-flex flex-column w-100">
+  <div class="d-flex flex-row general-info">
+    <div [style.width.%]="25" class="d-flex flex-column">
+      <div [style.width.%]="100" class="d-flex justify-content-center align-items-center">
+        <img class="avatar" [src]="photo">
+      </div>
+    </div>
+    <div [style.width.%]="75" class="d-flex flex-column justify-content-center align-items-center">
+      <div [style.width.%]="100">
+        <h2 class="name">
+          {{userSelected?.fullName}}
+        </h2>
+      </div>
+      <div [style.width.%]="100">
+        <span class="label">
+          Email:
+        </span>
+        <span>
+          {{userSelected?.email}}
+        </span>
+      </div>
+      <div [style.width.%]="100">
+        <span class="label">
+          Portable:
+        </span>
+        <span>
+          {{userSelected?.portable}}
+        </span>
+      </div>
+      <div [style.width.%]="100">
+        <span class="label">
+          Adresse:
+        </span>
+        <span>
+          {{userSelected?.address?.street}}
+        </span>
+      </div>
+      <div [style.width.%]="100">
+        <span class="label">
+          Client(s):
+        </span>
+        @if (userSelected?.clients) {
+          <span>
+            @for (client of userSelected?.clients; track client; let i = $index) {
+              <span>
+                <span class="client" routerLink="/clients/{{client.id}}">{{client.name}}</span> @if (i != clients.length-1) {
+                <span
+                >,</span>
+              }
+            </span>
+          }
+        </span>
+      }
+    </div>
+  </div>
+</div>
+<div class="d-flex flex-column content">
+  <div class="d-flex flex-row">
+    <div class="gestion-roles">
+      <div class="drop-container">
+        <div class="title-container">
+          <span style="color: #445d7b;">
+            Nouvelles permissions
+          </span>
+        </div>
+        <div cdkDropList #todoList="cdkDropList" [cdkDropListData]="globalPermissionList"
+          [cdkDropListConnectedTo]="[doneList]" class="drop-list" (cdkDropListDropped)="drop($event)">
+          @for (item of globalPermissionList; track item) {
+            <div class="drop-box" cdkDrag>{{item.name}}</div>
+          }
+        </div>
+      </div>
+
+      <div class="middle-container">
+        <div class="middle-content">
+          <span style="color: #2a396d;">Glisser-déposer</span>
+          <mat-icon>compare_arrows</mat-icon>
+        </div>
+      </div>
+
+      <div class="drop-container">
+        <div class="title-container">
+          <span style="color: #445d7b;">
+            Permissionns actuelles
+          </span>
+        </div>
+        <div cdkDropList #doneList="cdkDropList" [cdkDropListData]="currentPermissionList"
+          [cdkDropListConnectedTo]="[todoList]" class="drop-list" (cdkDropListDropped)="drop($event)">
+          @for (item of currentPermissionList; track item) {
+            <div class="drop-box" cdkDrag>{{item.name}}</div>
+          }
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="d-flex" style="justify-content: end; gap: 1em;">
+  <button mat-raised-button style="background-color: var(--omnibase-error);" mat-dialog-close (click)="prev()">
+    <span style="color: var(--omnibase-white);">Retour</span>
+  </button>
+  <button mat-raised-button style="background-color: var(--omnibase-primary);" class="me-2"
+    (click)="addUserPermissions(userSelected)"
+    >
+    <span style="color: var(--omnibase-white);">Enregistrer</span>
+    @if (isLoading) {
+      <mat-icon><mat-spinner color="primary" diameter="20">
+      </mat-spinner></mat-icon>
+    }
+  </button>
+</div>
+</div>

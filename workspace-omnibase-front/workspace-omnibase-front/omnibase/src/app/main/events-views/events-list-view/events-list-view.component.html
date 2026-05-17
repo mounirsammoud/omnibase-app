@@ -1,0 +1,88 @@
+<div class="d-flex flex-column">
+
+  <div class="d-flex flex-row margin-bottom-5">
+    <mat-icon class="mat-home-icon">home</mat-icon>
+    <h2>Home | <span>Evènement</span></h2>
+    <button style="margin-left: auto; background-color: var(--omnibase-custom-buttom-color);" mat-button
+      color="primary" (click)="onCreate()" title="Enregistrer un évènement">
+      <mat-icon style="color: var(--omnibase-custom-text-color);">add</mat-icon>
+      <span style="color: var(--omnibase-custom-text-color);">Créer un évènement</span>
+    </button>
+  </div>
+
+  <div class="d-flex flex-row" style="justify-content: end;">
+    <mat-form-field>
+      <input matInput (keyup)="applyFilter($any($event.target).value)" placeholder=" Rechercher ...">
+    </mat-form-field>
+  </div>
+
+  <div class="margin-top-5">
+    <table mat-table [dataSource]="dataSource">
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef> Nom </th>
+        <td mat-cell *matCellDef="let element">
+        {{element.name}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="address">
+        <th mat-header-cell *matHeaderCellDef> Adresse </th>
+        <td mat-cell *matCellDef="let element">
+        {{element.address}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="eventTypeName">
+        <th mat-header-cell *matHeaderCellDef> Type évènement </th>
+        <td mat-cell *matCellDef="let element">
+        {{element.eventTypeName}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="date">
+        <th mat-header-cell *matHeaderCellDef> Date évènement</th>
+        <td mat-cell *matCellDef="let element"> {{element.dateEvent}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="numberOfParticipant">
+        <th mat-header-cell *matHeaderCellDef> Participants </th>
+        <td mat-cell *matCellDef="let element">
+          <a (click)="onCheckListParticipant(element)" title="Voir la liste des participants"
+          style="cursor: pointer;">{{element.countParticipant +'/' +element.numberOfParticipant}}</a>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef class="centered-header-text"> Actions </th>
+        <td mat-cell *matCellDef="let element" class="action-cell">
+          <div class="d-flex flex-row column-gap-1">
+            <button mat-button
+              title=" {{ element.isRegistered  ? 'Annuler la participation': 'Participer à l\'évènement' }}"
+              (click)="onJoinEvent(element)">
+              <mat-icon [ngStyle]="{'color':getJoinColor(element.isRegistered)}">
+              {{element.isRegistered ? "thumb_down" : "thumb_up"}}</mat-icon>
+            </button>
+            <button title="Voir la liste des participants" mat-button
+              (click)="onCheckListParticipant(element)"><mat-icon
+            color="{{errorColor}}">people_outline</mat-icon></button>
+            <span> <button mat-button (click)="onEdit(element)"><mat-icon>edit</mat-icon></button></span>
+            <button title="Supprimer cet évènement" mat-button (click)="onCanceled(element)"><mat-icon
+            color="warn">delete</mat-icon></button>
+          </div>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+    @if (dataSource?.filteredData?.length  == 0) {
+      <div class="d-flex"
+        style="justify-content:center; margin-top: 10px;">
+        Aucune donnée
+      </div>
+    }
+    @if (isGlobalLoading) {
+      <div class="align-center">
+        <mat-icon><mat-spinner color="primary" diameter="20">
+        </mat-spinner></mat-icon>
+      </div>
+    }
+    <mat-paginator #paginator [pageSizeOptions]="[10, 15, 20]" showFirstLastButtons></mat-paginator>
+  </div>
+</div>

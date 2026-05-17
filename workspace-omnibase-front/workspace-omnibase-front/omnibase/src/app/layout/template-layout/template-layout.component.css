@@ -1,0 +1,38 @@
+/*
+.content {
+    display: flex;
+    margin: 82px auto 32px;
+    padding: 0 16px;
+    flex-direction: column;
+    width: 90%;
+    overflow: hidden;
+}
+*/
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%; /* Assure que le body prend toute la hauteur de la vue */
+    overflow: hidden; /* Cela empêche le corps de la page de défiler */
+  }
+  
+  #header {
+    position: fixed;
+    width: 100%;
+    z-index: 1000; /* Garder l'en-tête au-dessus des autres éléments */
+  }
+  
+  .content {
+    position: absolute; 
+    top: 60px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    overflow-y: scroll; /* Cela rend le contenu défilable */
+    padding: 0 16px;
+    width: 100%;
+    box-sizing: border-box; /* Assure que la largeur inclut le padding */
+  }
+  .main{
+    margin: 2% 5%;
+  }

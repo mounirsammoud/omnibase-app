@@ -1,0 +1,282 @@
+<div class="d-flex flex-column padding-content">
+    <div class="d-flex flex-row margin-bottom-5" style="justify-content: space-between; align-items: center;">
+        <div class="d-flex flex-row">
+            <mat-icon class="mat-home-icon">home</mat-icon>
+            <h2>Home | <span>Dashboard</span></h2>
+        </div>
+        <div style="color: #666; font-size: 0.9rem;">
+            Dernière mise à jour : {{ lastUpdated | date:'HH:mm:ss' }}
+        </div>
+    </div>
+
+    <div class="d-flex flex-row gap-1em">
+
+        <div class="kpi-item recap grey" position="relative">
+            <span class="kpi-item-icon"></span>
+            <span class="kpi-item-title">Employés</span>
+            <span placement="right" class="kpi-item-value">{{employeeAndAgencyAndClientCount?.countemployee ? employeeAndAgencyAndClientCount?.countemployee : 0}}</span>
+            <span placement="bottom-left" type="button" class="kpi-item-more ng-star-inserted" (click)="openModalEmploye()" aria-label="Créer un employé">
+                <svg viewBox="0 0 100 100" class="svg-circleplus">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke-width="7.5"></circle>
+                    <line x1="32.5" y1="50" x2="67.5" y2="50" stroke-width="7"></line>
+                    <line x1="50" y1="32.5" x2="50" y2="67.5" stroke-width="7"></line>
+                </svg>
+            </span>
+        </div>
+
+        <div class="kpi-item recap grey">
+            <span class="kpi-item-icon"></span>
+            <span class="kpi-item-title">Consultants</span>
+            <span placement="right" class="kpi-item-value">{{employeeAndAgencyAndClientCount?.countconsultant ? employeeAndAgencyAndClientCount?.countconsultant : 0}}</span>
+            <span placement="bottom-left" type="button" class="kpi-item-more ng-star-inserted" (click)="addConsultant()" aria-label="Créer un consultant">
+                <svg viewBox="0 0 100 100" class="svg-circleplus">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke-width="7.5"></circle>
+                    <line x1="32.5" y1="50" x2="67.5" y2="50" stroke-width="7"></line>
+                    <line x1="50" y1="32.5" x2="50" y2="67.5" stroke-width="7"></line>
+                </svg>
+            </span>
+        </div>
+
+
+        <div class="kpi-item recap grey">
+            <span class="kpi-item-icon"></span>
+            <span class="kpi-item-title">Effectif administratif</span>
+            <span placement="right" class="kpi-item-value">{{employeeAndAgencyAndClientCount?.countadministration ? employeeAndAgencyAndClientCount?.countadministration : 0}}</span>
+            <span placement="bottom-left" type="button" class="kpi-item-more ng-star-inserted" (click)="openModalEmploye()" aria-label="Créer un administratif">
+                <svg viewBox="0 0 100 100" class="svg-circleplus">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke-width="7.5"></circle>
+                    <line x1="32.5" y1="50" x2="67.5" y2="50" stroke-width="7"></line>
+                    <line x1="50" y1="32.5" x2="50" y2="67.5" stroke-width="7"></line>
+                </svg>
+            </span>
+        </div>
+
+        <div class="kpi-item recap grey">
+            <span class="kpi-item-icon"></span>
+            <span class="kpi-item-title">Agences</span>
+            <span placement="right" class="kpi-item-value">{{employeeAndAgencyAndClientCount?.countagency ? employeeAndAgencyAndClientCount?.countagency : 0}}</span>
+            <span placement="bottom-left" type="button" class="kpi-item-more ng-star-inserted" (click)="goToAgencies()" aria-label="Gérer les agences">
+                <svg viewBox="0 0 100 100" class="svg-circleplus">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke-width="7.5"></circle>
+                    <line x1="32.5" y1="50" x2="67.5" y2="50" stroke-width="7"></line>
+                    <line x1="50" y1="32.5" x2="50" y2="67.5" stroke-width="7"></line>
+                </svg>
+            </span>
+        </div>
+
+        <div class="kpi-item recap grey">
+            <span class="kpi-item-icon"></span>
+            <span class="kpi-item-title">Clients</span>
+            <span placement="right" class="kpi-item-value">{{employeeAndAgencyAndClientCount?.countclient ? employeeAndAgencyAndClientCount?.countclient : 0}}</span>
+            <span placement="bottom-left" type="button" class="kpi-item-more ng-star-inserted" (click)="openModalClient()" aria-label="Créer un client">
+                <svg viewBox="0 0 100 100" class="svg-circleplus">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke-width="7.5"></circle>
+                    <line x1="32.5" y1="50" x2="67.5" y2="50" stroke-width="7"></line>
+                    <line x1="50" y1="32.5" x2="50" y2="67.5" stroke-width="7"></line>
+                </svg>
+            </span>
+        </div>
+
+        <div class="kpi-item recap grey">
+            <span class="kpi-item-icon"></span>
+            <span class="kpi-item-title">Évènements</span>
+            <span placement="right" class="kpi-item-value">{{employeeAndAgencyAndClientCount?.countEvent ? employeeAndAgencyAndClientCount?.countEvent : 0}}</span>
+            <span placement="bottom-left" type="button" class="kpi-item-more ng-star-inserted" (click)="openModalEvent()" aria-label="Créer un évènement">
+                <svg viewBox="0 0 100 100" class="svg-circleplus">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke-width="7.5"></circle>
+                    <line x1="32.5" y1="50" x2="67.5" y2="50" stroke-width="7"></line>
+                    <line x1="50" y1="32.5" x2="50" y2="67.5" stroke-width="7"></line>
+                </svg>
+            </span>
+        </div>
+    </div>
+
+    <div class="d-flex flex-row gap-1em margin-bottom-20">
+
+        <div class="custom-card">
+            <span class="custom-card-header pointer" (click)="getPieCountEmployeeFunction()">
+                <span class="text-sm fw-600 title">Nombre des Employés par fonction
+                </span>
+                <span class="card-refresh-icon" type="button">
+                    <svg [class.rotate]="isLoadingTauxActif" xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img"
+                        class="iconify iconify--ri" width="32" height="32" preserveAspectRatio="xMidYMid meet"
+                        viewBox="0 0 24 24">
+                        <path fill="currentColor"
+                            d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10zm4.82-4.924A7 7 0 0 0 9.032 5.658l.975 1.755A5 5 0 0 1 17 12h-3l2.82 5.076zm-1.852 1.266l-.975-1.755A5 5 0 0 1 7 12h3L7.18 6.924a7 7 0 0 0 7.788 11.418z">
+                        </path>
+                    </svg>
+                </span>
+            </span>
+            <span class="custom-card-body">
+                <highcharts-chart [Highcharts]="Highcharts" [constructorType]="'chart'"
+                    [options]="totalEmployeesByFunctionPieOptions" 
+                    [(update)]="updateEmployeesByFunction"
+                    [oneToOne]="updateEmployeesByFunction"
+                    style="width: 100%; height: 16rem; display: block">
+                </highcharts-chart>
+            </span>
+        </div>
+
+        <div class="custom-card">
+            <span class="custom-card-header pointer">
+                <span class="text-sm fw-600 title">Top 10 des technologies utilisées
+                </span>
+                <span class="card-refresh-icon" type="button" (click)="getBarCountConsultantBySkills()">
+                    <svg [class.rotate]="isLoadingTauxActif" xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img"
+                        class="iconify iconify--ri" width="32" height="32" preserveAspectRatio="xMidYMid meet"
+                        viewBox="0 0 24 24">
+                        <path fill="currentColor"
+                            d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10zm4.82-4.924A7 7 0 0 0 9.032 5.658l.975 1.755A5 5 0 0 1 17 12h-3l2.82 5.076zm-1.852 1.266l-.975-1.755A5 5 0 0 1 7 12h3L7.18 6.924a7 7 0 0 0 7.788 11.418z">
+                        </path>
+                    </svg>
+                </span>
+            </span>
+            <span class="custom-card-body">
+                <highcharts-chart [Highcharts]="Highcharts" [constructorType]="'chart'"
+                    [options]="totalConsultantBySkillsBarOptions" 
+                    [(update)]="updateConsultantBySkills"
+                    [oneToOne]="updateConsultantBySkills"
+                    style="width: 100%; height: 16rem; display: block"
+                    >
+                </highcharts-chart>
+            </span>
+        </div>
+    </div>
+
+    <div class="d-flex flex-row gap-1em margin-bottom-20">
+
+        <div class="custom-card">
+            <span class="custom-card-header pointer" (click)="getHistoCountConsultantByAgency()">
+                <span class="text-sm fw-600 title">Nombre de consultants par agence
+                </span>
+                <span class="card-refresh-icon" type="button">
+                    <svg [class.rotate]="isLoadingTauxActif" xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img"
+                        class="iconify iconify--ri" width="32" height="32" preserveAspectRatio="xMidYMid meet"
+                        viewBox="0 0 24 24">
+                        <path fill="currentColor"
+                            d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10zm4.82-4.924A7 7 0 0 0 9.032 5.658l.975 1.755A5 5 0 0 1 17 12h-3l2.82 5.076zm-1.852 1.266l-.975-1.755A5 5 0 0 1 7 12h3L7.18 6.924a7 7 0 0 0 7.788 11.418z">
+                        </path>
+                    </svg>
+                </span>
+            </span>
+            <span class="custom-card-body">
+                <highcharts-chart [Highcharts]="Highcharts" [constructorType]="'chart'"
+                    [options]="totalConsultantByAgencyHistogramOptions" 
+                    [(update)]="updateConsultantByAgency"
+                    [oneToOne]="updateConsultantByAgency"
+                    style="width: 100%; height: 16rem; display: block">
+                </highcharts-chart>
+            </span>
+        </div>
+
+        <div class="custom-card">
+            <span class="custom-card-header pointer" (click)="getPieCountConsultantByClient()">
+                <span class="text-sm fw-600 title">Nombre de consultants par client
+                </span>
+                <span class="card-refresh-icon" type="button">
+                    <svg [class.rotate]="isLoadingTauxActif" xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img"
+                        class="iconify iconify--ri" width="32" height="32" preserveAspectRatio="xMidYMid meet"
+                        viewBox="0 0 24 24">
+                        <path fill="currentColor"
+                            d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10zm4.82-4.924A7 7 0 0 0 9.032 5.658l.975 1.755A5 5 0 0 1 17 12h-3l2.82 5.076zm-1.852 1.266l-.975-1.755A5 5 0 0 1 7 12h3L7.18 6.924a7 7 0 0 0 7.788 11.418z">
+                        </path>
+                    </svg>
+                </span>
+            </span>
+            <span class="custom-card-body">
+                <highcharts-chart [Highcharts]="Highcharts" [constructorType]="'chart'"
+                    [options]="totalConsultantByClientPieOptions"
+                    [(update)]="updateConsultantByClient"
+                    [oneToOne]="updateConsultantByClient"
+                    style="width: 100%; height: 16rem; display: block">
+                </highcharts-chart>
+            </span>
+        </div>
+    </div>
+
+    <div class="d-flex flex-row gap-1em margin-bottom-20">
+        <div class="custom-card">
+            <span class="custom-card-header pointer" (click)="getPieCountClientByCommercial()">
+                <span class="text-sm fw-600 title">Nombre des clients par commercial
+                </span>
+                <span class="card-refresh-icon" type="button">
+                    <svg [class.rotate]="isLoadingTauxActif" xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img"
+                        class="iconify iconify--ri" width="32" height="32" preserveAspectRatio="xMidYMid meet"
+                        viewBox="0 0 24 24">
+                        <path fill="currentColor"
+                            d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10zm4.82-4.924A7 7 0 0 0 9.032 5.658l.975 1.755A5 5 0 0 1 17 12h-3l2.82 5.076zm-1.852 1.266l-.975-1.755A5 5 0 0 1 7 12h3L7.18 6.924a7 7 0 0 0 7.788 11.418z">
+                        </path>
+                    </svg>
+                </span>
+            </span>
+            <span class="custom-card-body">
+                <highcharts-chart [Highcharts]="Highcharts" [constructorType]="'chart'"
+                    [options]="totalCommerciauxByClientPieOptions" 
+                    [(update)]="updateCommerciauxByClient"
+                    [oneToOne]="updateCommerciauxByClient"
+                    style="width: 100%; height: 16rem; display: block">
+                </highcharts-chart>
+            </span>
+        </div>
+
+        <div class="custom-card">
+            <span class="custom-card-header pointer" (click)="getHistoCountEmployeeByAgency()">
+                <span class="text-sm fw-600 title">Nombre des employés par agences
+                </span>
+                <span class="card-refresh-icon" type="button">
+                    <svg [class.rotate]="isLoadingTauxActif" xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img"
+                        class="iconify iconify--ri" width="32" height="32" preserveAspectRatio="xMidYMid meet"
+                        viewBox="0 0 24 24">
+                        <path fill="currentColor"
+                            d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10zm4.82-4.924A7 7 0 0 0 9.032 5.658l.975 1.755A5 5 0 0 1 17 12h-3l2.82 5.076zm-1.852 1.266l-.975-1.755A5 5 0 0 1 7 12h3L7.18 6.924a7 7 0 0 0 7.788 11.418z">
+                        </path>
+                    </svg>
+                </span>
+            </span>
+            <span class="custom-card-body">
+                <highcharts-chart [Highcharts]="Highcharts" [constructorType]="'chart'"
+                    [options]="totalEmployeesByAgencyHistogramOptions" 
+                    [(update)]="updateEmployeesByAgency" 
+                    [oneToOne]="updateEmployeesByAgency"
+                    style="width: 100%; height: 16rem; display: block">
+                </highcharts-chart>
+            </span>
+        </div>
+
+
+    </div>
+
+    <div class="d-flex flex-row gap-1em margin-bottom-20">
+        <div class="custom-card">
+            <span class="custom-card-header pointer" (click)="getHistoCountCertificationsByTechnology()">
+                <span class="text-sm fw-600 title">Nombre de certifications par technologie
+                </span>
+                <span class="card-refresh-icon" type="button">
+                    <svg [class.rotate]="isLoadingTauxActif" xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img"
+                        class="iconify iconify--ri" width="32" height="32" preserveAspectRatio="xMidYMid meet"
+                        viewBox="0 0 24 24">
+                        <path fill="currentColor"
+                            d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10zm4.82-4.924A7 7 0 0 0 9.032 5.658l.975 1.755A5 5 0 0 1 17 12h-3l2.82 5.076zm-1.852 1.266l-.975-1.755A5 5 0 0 1 7 12h3L7.18 6.924a7 7 0 0 0 7.788 11.418z">
+                        </path>
+                    </svg>
+                </span>
+            </span>
+            <span class="custom-card-body">
+                <highcharts-chart [Highcharts]="Highcharts" [constructorType]="'chart'"
+                    [options]="totalCertificationsByTechnologyHistogramOptions" 
+                    [(update)]="updateCertificationsByTechnology" 
+                    [oneToOne]="updateCertificationsByTechnology"
+                    style="width: 100%; height: 16rem; display: block">
+                </highcharts-chart>
+            </span>
+        </div>
+    </div>
+
+</div>

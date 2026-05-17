@@ -1,0 +1,5 @@
+CHECKPOINT: migration/angular-21-java-21-stable
+DATE: 2026-04-24
+STACK: Angular 21.2.10, Java 21.0.10+7, Spring Boot 3.3.0
+STATUS: Fully functional and validated.
+NOTE: Git not available in this environment; this file serves as a manual checkpoint.

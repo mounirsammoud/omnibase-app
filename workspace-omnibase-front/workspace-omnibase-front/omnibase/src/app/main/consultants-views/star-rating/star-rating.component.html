@@ -1,0 +1,8 @@
+@for (index of counter(5); track index; let i = $index) {
+  <button mat-icon-button class="star-color"
+    [id]="'star_'+i" (click)="onClick(i+1)">
+    <mat-icon>
+      {{showIcon(rating, i)}}
+    </mat-icon>
+  </button>
+}

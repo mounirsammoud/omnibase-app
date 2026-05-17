@@ -1,0 +1,232 @@
+:host {
+  width: 100%;
+}
+
+.avatar {
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: cover;
+  background-color: #f1f3f5;
+}
+
+.initials-avatar {
+  background-color: #445d7b;
+  color: white;
+  font-weight: 700;
+  font-size: 48px;
+  text-transform: uppercase;
+}
+
+.span {
+  font-size: 16px;
+}
+
+.name {
+  font-size: 20px;
+}
+
+.general-info {
+  background: #d3dfec;
+  padding: 10px;
+}
+
+.label {
+  font-weight: bold;
+}
+
+.content {
+  margin-top: 0;
+}
+
+.header-row {
+  height: 5vh;
+  color: #445d7b;
+  background: #d1dced;
+  font-weight: bold;
+  padding-left: 5px;
+}
+
+table, td  {
+  border: 1px solid grey;
+  border-collapse: collapse;
+  padding: 5px;
+}
+
+.odd {
+  background: #eaeef4;
+}
+
+.even {
+  background: #ffffff;
+}
+
+.row {
+  height: 5vh;
+  color: #445d7b;
+  border-left-width: 1px;
+  border-right-width: 1px;
+  border-left-color: #d3dfec;
+  border-right-color: #d3dfec;
+  padding-left: 5px;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+.client {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ===================== TABS ===================== */
+
+.tabs-nav {
+  display: flex;
+  gap: 4px;
+  padding: 12px 16px 0;
+  background: #f4f7fb;
+  border-bottom: 2px solid #d3dfec;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px 6px 0 0;
+  background: transparent;
+  color: #445d7b;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tab-btn:hover {
+  background: #dce7f5;
+}
+
+.tab-btn.active {
+  background: #445d7b;
+  color: #fff;
+}
+
+.tab-btn mat-icon {
+  font-size: 18px;
+  height: 18px;
+  width: 18px;
+}
+
+/* ===================== TAB CONTENT ===================== */
+
+.tab-content {
+  padding: 16px;
+}
+
+.tab-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.tab-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #445d7b;
+  margin: 0;
+}
+
+.btn-add {
+  background-color: #445d7b !important;
+  color: #fff !important;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-delete mat-icon {
+  color: #d32f2f;
+}
+
+.btn-cert mat-icon {
+  color: #2e7d32;
+}
+
+/* ===================== DATA TABLE ===================== */
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th {
+  background: #d1dced;
+  color: #445d7b;
+  font-weight: 600;
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 2px solid #b0c4de;
+}
+
+.data-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #e5ecf5;
+  vertical-align: middle;
+}
+
+.data-table tr:hover {
+  background: #f0f5fb;
+}
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+/* ===================== STATUS BADGES ===================== */
+
+.statut-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.statut-planifiee  { background: #e3f2fd; color: #1565c0; }
+.statut-en-cours   { background: #fff3e0; color: #e65100; }
+.statut-terminee   { background: #e8f5e9; color: #2e7d32; }
+.statut-annulee    { background: #fce4ec; color: #880e4f; }
+.statut-valide     { background: #e8f5e9; color: #2e7d32; }
+.statut-expiree    { background: #fce4ec; color: #880e4f; }
+.statut-en-attente { background: #fff3e0; color: #e65100; }
+
+/* ===================== EMPTY / LOADING STATES ===================== */
+
+.empty-state {
+  padding: 32px;
+  text-align: center;
+  color: #7a8fa6;
+  font-size: 14px;
+}
+
+.loading-state {
+  display: flex;
+  justify-content: center;
+  padding: 32px;
+}

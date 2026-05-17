@@ -1,0 +1,140 @@
+.logo-container {
+  padding: 0 20px;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  color: white;
+  white-space: nowrap;
+}
+
+.toolbar-nav {
+  display: flex;
+  justify-content: center;
+  flex: 1 1 auto;
+  gap: 20px;
+  padding: 0 10px;
+  overflow: hidden;
+}
+
+.toolbar-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.toolbar-item {
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.toolbar-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  text-decoration: none !important;
+}
+
+.matMenuContent {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  padding-right: 20px;
+  min-width: 150px;
+}
+
+.toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #2a396d;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  z-index: 1000;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.logo-container {
+  flex: 0 0 auto;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  color: white;
+  white-space: nowrap;
+}
+
+.matMenuContent {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-left: 16px;
+}
+
+.profile-section {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 24px;
+  transition: background-color 0.2s;
+  max-width: 200px;
+}
+
+.profile-section:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.profile-image {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.profile-conteneur {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 12px;
+  font-size: 14px;
+  text-align: right;
+}
+
+@media (max-width: 1024px) {
+  .toolbar-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .logo-container {
+    font-size: 18px;
+  }
+  .profile-conteneur {
+    display: none;
+  }
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  background-color: #f1f3f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #495057;
+}

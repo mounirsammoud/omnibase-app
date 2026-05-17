@@ -1,0 +1,13 @@
+.pointer {
+  cursor: pointer;
+}
+.pointer:hover {
+  text-decoration: underline;
+  color: var(--omnibase-primary, #445d7b);
+}
+.statut-badge {
+  color: white;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.82em;
+}

@@ -1,0 +1,105 @@
+  /* Begin Material table */
+
+  table {
+      width: 100%;
+  }
+
+  th {
+      background-color: var(--omnibase-primary);
+  }
+
+  table,
+  td {
+    border-width: 0px 0px 0px 0px;
+    border-color: #fff #fff #d7def7 #fff;
+    border-style: solid solid solid solid;
+    border-collapse: collapse !important;
+    color: var(--omnibase-blue-color);
+  }
+
+  tr.mat-row:nth-child(even) {
+      height: 50px !important;
+      background-color: var(--omnibase-gray) !important;
+  }
+
+
+
+  .mat-flat-button,
+  .mat-raised-button,
+  .mat-fab,
+  .mat-mini-fab {
+      color: rgb(255 255 255 / 87%);
+      background-color: #fff;
+  }
+
+  /* Style pour l'image */
+  .image-cell img {
+      width: 4em;
+      height: 4em;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-right: 5px;
+      border: 2px solid #d1dced;
+      margin-top: 4%;
+  }
+
+  /* Style pour les colonnes de la table */
+  th {
+      background-color: #e1e9f5;
+      color: #333333;
+      padding: 10px;
+  }
+
+  td {
+      padding: 10px;
+  }
+
+  button {
+      margin-right: 8px;
+  }
+
+
+  .mat-button-primary {
+      color: #435d7b;
+      row-gap: 10px !important;
+  }
+
+  .mat-button-secondary {
+      color: #fb6161;
+      row-gap: 10px !important;
+  }
+
+  .cdk-overlay-pane.my-dialog {
+      position: relative !important;
+  }
+
+
+  .mat-flat-button.mat-primary,
+  .mat-raised-button.mat-primary,
+  .mat-fab.mat-primary,
+  .mat-mini-fab.mat-primary {
+      background-color: var(--omnibase-primary);
+  }
+
+
+  .modal-header {
+    border-bottom: 1px solid #e5e5e5 !important;
+}
+
+  .modal-header-h2 {
+      margin-top: 10px !important;
+      margin-left: 10px !important;
+  }
+
+  .modal-footer {
+      border-top: 1px solid #a8a8a8 !important;
+      background: #e8e8e8 !important;
+  }
+
+  .mat-flat-button,
+  .mat-raised-button,
+  .mat-fab,
+  .mat-mini-fab {
+      color: rgb(255 255 255 / 87%);
+      background-color: #fff;
+  }

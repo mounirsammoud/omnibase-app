@@ -1,0 +1,54 @@
+<div class="d-flex flex-column">
+
+  <div class="d-flex flex-row margin-bottom-5">
+    <mat-icon class="mat-home-icon">home</mat-icon>
+    <h2>Home | <span>Technologies</span></h2>
+    <button style="margin-left: auto; background-color: var(--omnibase-custom-buttom-color);" mat-button
+      color="primary" (click)="onCreate()" title="Enregistrer une technologie">
+      <mat-icon style="color: var(--omnibase-custom-text-color);">add</mat-icon>
+      <span style="color: var(--omnibase-custom-text-color);">Créer une technologie</span>
+    </button>
+  </div>
+
+  <div class="d-flex flex-row" style="justify-content: end;">
+    <mat-form-field>
+      <input matInput (keyup)="applyFilter($any($event.target).value)" placeholder=" Rechercher ...">
+    </mat-form-field>
+  </div>
+
+  <div class="margin-top-5">
+    <table mat-table [dataSource]="dataSource">
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef> Nom </th>
+        <td mat-cell *matCellDef="let element">
+          <span class="chip mr-5" [ngStyle]="{'background': element.color}">{{element.name}}</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef class="centered-header-text"> Actions </th>
+        <td mat-cell *matCellDef="let element" class="action-cell">
+          <div class="d-flex flex-row column-gap-1">
+            <span> <button mat-button (click)="onEdit(element)"><mat-icon>edit</mat-icon></button></span>
+            <button title="Supprimer cette adresse" mat-button (click)="onDeleted(element)"><mat-icon
+            color="warn">delete</mat-icon></button>
+          </div>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+    @if (skillList.length == 0) {
+      <div class="d-flex" style="justify-content:center; margin-top: 10px;">
+        Aucune donnée
+      </div>
+    }
+    @if (isGlobalLoading) {
+      <div class="align-center">
+        <mat-icon><mat-spinner color="primary" diameter="20">
+        </mat-spinner></mat-icon>
+      </div>
+    }
+    <mat-paginator #paginator [pageSizeOptions]="[10, 15, 20]" showFirstLastButtons></mat-paginator>
+  </div>
+</div>

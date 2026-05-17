@@ -1,0 +1,108 @@
+<form (ngSubmit)="onSubmit()">
+
+  <div class="modal-header d-flex flex-row">
+    <h2 mat-dialog-title class="modal-header-h2">
+      @if (isFromFormation) {
+        Générer une certification
+      } @else if (isEdit) {
+        Modifier la certification
+      } @else {
+        Ajouter une certification
+      }
+    </h2>
+    <button mat-button type="button" (click)="onCancel()" style="margin-left: auto; color: #445d7b;">X</button>
+  </div>
+
+  <div class="d-flex flex-column padding-24">
+    <mat-dialog-content>
+
+      @if (isFromFormation && formControl.controls.formationTitre.value) {
+        <div class="formation-info">
+          <mat-icon>school</mat-icon>
+          <span>Formation liée : <strong>{{ formControl.controls.formationTitre.value }}</strong></span>
+        </div>
+      }
+
+      <mat-form-field class="full-width" appearance="fill">
+        <mat-label>Nom de la certification</mat-label>
+        <input type="text" matInput [formControl]="formControl.controls.nom"
+          [errorStateMatcher]="matcher" placeholder="Ex. Certification Angular">
+        @if (formControl.controls.nom.hasError('required')) {
+          <mat-error>Le nom est <strong>obligatoire</strong></mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field class="full-width" appearance="fill">
+        <mat-label>Organisme</mat-label>
+        <input type="text" matInput [formControl]="formControl.controls.organisme"
+          placeholder="Ex. OpenClassrooms">
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Consultant</mat-label>
+        <mat-select [formControl]="formControl.controls.consultantId">
+          @for (consultant of consultantList; track consultant.id) {
+            <mat-option [value]="consultant.id">{{ consultant.fullName || (consultant.firstName + ' ' + consultant.lastName) }}</mat-option>
+          }
+        </mat-select>
+        @if (formControl.controls.consultantId.hasError('required')) {
+          <mat-error>Le consultant est <strong>obligatoire</strong></mat-error>
+        }
+      </mat-form-field>
+
+      <div class="d-flex flex-row column-gap-2">
+        <mat-form-field class="full-width" appearance="fill">
+          <mat-label>Date d'obtention *</mat-label>
+          <input type="date" matInput [formControl]="formControl.controls.dateObtention" required>
+          @if (formControl.controls.dateObtention.hasError('required')) {
+            <mat-error>La date d'obtention est <strong>obligatoire</strong></mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="full-width" appearance="fill">
+          <mat-label>Date d'expiration</mat-label>
+          <input type="date" matInput [formControl]="formControl.controls.dateExpiration">
+        </mat-form-field>
+      </div>
+
+      @if (isDateRangeInvalid()) {
+        <mat-error style="font-size: 0.8em; margin-bottom: 10px;">
+          La date d’expiration doit être supérieure ou égale à la date d’obtention
+        </mat-error>
+      }
+
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Statut</mat-label>
+        <mat-select [formControl]="formControl.controls.statut">
+          @for (s of statutOptions; track s.value) {
+            <mat-option [value]="s.value">{{ s.label }}</mat-option>
+          }
+        </mat-select>
+        <mat-hint align="start" style="font-size: 0.75em; color: #666;">
+          Statut mis à jour automatiquement selon les dates
+        </mat-hint>
+        @if (formControl.controls.statut.hasError('required')) {
+          <mat-error>Le statut est <strong>obligatoire</strong></mat-error>
+        }
+      </mat-form-field>
+
+      <mat-dialog-actions align="end">
+        <div class="d-flex">
+          <button mat-raised-button type="button" style="background-color: var(--omnibase-error);" (click)="onCancel()">
+            <span style="color: var(--omnibase-white);">Annuler</span>
+          </button>
+          <button mat-raised-button type="submit" style="background-color: var(--omnibase-primary);" class="me-2">
+            <span style="color: var(--omnibase-white);">
+              {{ isFromFormation ? 'Générer' : 'Enregistrer' }}
+            </span>
+            @if (isLoading) {
+              <mat-icon><mat-spinner color="primary" diameter="20"></mat-spinner></mat-icon>
+            }
+          </button>
+        </div>
+      </mat-dialog-actions>
+
+    </mat-dialog-content>
+  </div>
+
+</form>

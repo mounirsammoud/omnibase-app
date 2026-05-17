@@ -1,0 +1,88 @@
+<form (ngSubmit)="onSubmit()">
+
+  <div class="modal-header d-flex flex-row">
+    <h2 mat-dialog-title class="modal-header-h2">Création d'un évènement</h2>
+    <button mat-dialog-close mat-button style="margin-left: auto; color: #445d7b;">X</button>
+  </div>
+  <div class="d-flex flex-column padding-24">
+    <mat-dialog-content>
+
+      <mat-form-field class="full-width" appearance="fill">
+        <mat-label>Nom évènement</mat-label>
+        <input type="text" matInput [formControl]="formControl.controls.name" [errorStateMatcher]="matcher"
+          placeholder="Ex. Petank partie">
+          @if (formControl.controls.name.hasError('required')) {
+            <mat-error>
+              Le titre de l'évènement est <strong>obligatoire</strong>
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="full-width" appearance="fill">
+          <mat-label>Adresse</mat-label>
+          <input type="text" matInput [formControl]="formControl.controls.address" [errorStateMatcher]="matcher"
+            placeholder="Ex. Paris">
+            @if (formControl.controls.address.hasError('required')) {
+              <mat-error>
+                L'adresse de l'évènement est <strong>obligatoire</strong>
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field class="full-width" appearance="fill">
+            <mat-label>Choisir une date</mat-label>
+            <input type="date" matInput [formControl]="formControl.controls.dateEvent">
+            @if (formControl.controls.dateEvent.hasError('required')) {
+              <mat-error>
+                La date de l'évènement est <strong>obligatoire</strong>
+              </mat-error>
+            }
+          </mat-form-field>
+
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Type evènement</mat-label>
+            <mat-select [formControl]="formControl.controls.eventTypeId">
+              @for (eventType of eventTypeList; track eventType) {
+                <mat-option [value]="eventType.id">
+                  {{eventType.name}}
+                </mat-option>
+              }
+            </mat-select>
+            @if (formControl.controls.eventTypeId.hasError('required')) {
+              <mat-error>
+                La selection d'un type d'évènement est <strong>obligatoire</strong>
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field class="full-width" appearance="fill">
+            <mat-label>Nombre de participant</mat-label>
+            <input type="number" matInput [formControl]="formControl.controls.numberOfParticipant" min="2"
+              [errorStateMatcher]="matcher" placeholder="Ex. 3">
+              @if (formControl.controls.eventTypeId.hasError('required')) {
+                <mat-error>
+                  Le nombre de participant est <strong>invalide</strong>
+                </mat-error>
+              }
+            </mat-form-field>
+
+            <mat-dialog-actions align="end">
+              <div class="d-flex">
+                <button mat-raised-button style="background-color: var(--omnibase-error);" mat-dialog-close>
+                  <span style="color: var(--omnibase-white);">Annuler</span>
+                </button>
+                <button mat-raised-button style="background-color: var(--omnibase-primary);" class="me-2">
+                  <span style="color: var(--omnibase-white);">Enregistrer</span>
+                  @if (isLoading) {
+                    <mat-icon><mat-spinner color="primary" diameter="20">
+                    </mat-spinner></mat-icon>
+                  }
+                </button>
+              </div>
+            </mat-dialog-actions>
+          </mat-dialog-content>
+
+        </div>
+
+      </form>

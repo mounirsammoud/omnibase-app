@@ -1,0 +1,176 @@
+<h2 mat-dialog-title>Création un consultant</h2>
+<form (ngSubmit)="onSubmit()">
+  <div class="d-flex flex-row column-gap-3">
+
+    <label for="file-upload" title="Choisir image du consultant"
+      class="d-flex flex-column custom-file-upload text-label cursor bg-img-light col-form-label">
+      @if (imageData) {
+        <img [src]="imageData" class="load-upload-img" alt=""
+          title="Image du consultant" />
+      }
+      @if (!imageData) {
+        <span class="text-center">Cliquer pour choisir une image</span>
+      }
+      <input id="file-upload" (change)="processFilePhoto($event)" type="file" accept="image/png, image/jpeg"
+        style="display: none;" />
+      </label>
+
+      <div class="d-flex flex-column">
+
+        <div class="d-flex flex-column margin-bottom-10">
+          <span class="text-sm">Identification</span>
+          <span class="site-titre" style="margin-top: 3px;">Informations relatives au consultant.</span>
+        </div>
+
+        <div class="d-flex flex-row column-gap-3">
+          <mat-form-field class="full-width" appearance="fill">
+            <mat-label>Nom</mat-label>
+            <input type="text" matInput [formControl]="formControl.controls.lastName"
+              [errorStateMatcher]="matcher" placeholder="Ex. Ala">
+              @if (formControl.controls.lastName.hasError('required')) {
+                <mat-error>
+                  Le nom du consultant est <strong>obligatoire</strong>
+                </mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field class="full-width" appearance="fill">
+              <mat-label>Prénom</mat-label>
+              <input type="text" matInput [formControl]="formControl.controls.firstName"
+                [errorStateMatcher]="matcher" placeholder="Ex. Cherif">
+                @if (formControl.controls.firstName.hasError('required')) {
+                  <mat-error>
+                    Le nom du consultant est <strong>obligatoire</strong>
+                  </mat-error>
+                }
+              </mat-form-field>
+            </div>
+
+
+
+            <div class="d-flex flex-row column-gap-3">
+              <mat-form-field class="full-width" appearance="fill">
+                <mat-label>Email</mat-label>
+                <input type="email" matInput [formControl]="formControl.controls.email"
+                  [errorStateMatcher]="matcher" placeholder="Ex. alacherif@omnilog.fr">
+                  @if (formControl.controls.email.hasError('required')) {
+                    <mat-error>
+                      L'email du consultant est <strong>obligatoire</strong>
+                    </mat-error>
+                  }
+                  @if (formControl.controls.email.hasError('pattern')) {
+                    <mat-error>
+                      email <strong>non valide</strong>
+                    </mat-error>
+                  }
+                </mat-form-field>
+
+                <mat-form-field class="full-width" appearance="fill">
+                  <mat-label>Adresse</mat-label>
+                  <input type="text" matInput [formControl]="formControl.controls.firstName"
+                    [errorStateMatcher]="matcher" placeholder="Ex. Paris">
+                    @if (formControl.controls.firstName.hasError('required')) {
+                      <mat-error>
+                        L'adresse du consultant est <strong>obligatoire</strong>
+                      </mat-error>
+                    }
+                  </mat-form-field>
+                </div>
+                <div class="d-flex flex-row column-gap-3">
+                  <mat-form-field appearance="fill" class="full-width">
+                    <mat-label>Téléphone</mat-label>
+                    <input type="text" matInput [formControl]="formControl.controls.phone" [errorStateMatcher]="matcher"
+                      placeholder="Ex. Paris">
+                      @if (formControl.controls.phone.hasError('required')) {
+                        <mat-error>
+                          Le téléphone du consultant est <strong>obligatoire</strong>
+                        </mat-error>
+                      }
+                    </mat-form-field>
+
+                    <mat-form-field appearance="fill" class="full-width">
+                      <mat-label>Manager</mat-label>
+                      <mat-select [formControl]="formControl.controls.manager" multiple>
+                        <mat-select-trigger>
+                          {{formControl.controls.manager.value?.[0] || ''}}
+                          @if ((formControl.controls.manager.value?.length || 0) > 1) {
+                            <span
+                              class="example-additional-selection">
+                              (+{{(formControl.controls.manager.value?.length || 0) - 1}}
+                              {{formControl.controls.manager.value?.length === 2 ? 'other' :
+                              'others'}})
+                            </span>
+                          }
+                        </mat-select-trigger>
+                        @for (manager of managerList; track manager) {
+                          <mat-option
+                          [value]="manager.id">{{manager.libelle}}</mat-option>
+                        }
+                      </mat-select>
+                      @if (formControl.controls.manager.hasError('required')) {
+                        <mat-error>
+                          La selection d'au moins un manager est <strong>obligatoire</strong>
+                        </mat-error>
+                      }
+                    </mat-form-field>
+                  </div>
+
+                  <div class="d-flex flex-row column-gap-3">
+                    <mat-form-field appearance="fill" class="full-width">
+                      <mat-label>Clients</mat-label>
+                      <mat-select [formControl]="formControl.controls.client" multiple>
+                        <mat-select-trigger>
+                          {{formControl.controls.client.value?.[0] || ''}}
+                          @if ((formControl.controls.client.value?.length || 0) > 1) {
+                            <span
+                              class="example-additional-selection">
+                              (+{{(formControl.controls.client.value?.length || 0) - 1}}
+                              {{formControl.controls.client.value?.length === 2 ? 'other' :
+                              'others'}})
+                            </span>
+                          }
+                        </mat-select-trigger>
+                        @for (client of clientList; track client) {
+                          <mat-option
+                          [value]="client.id">{{client.libelle}}</mat-option>
+                        }
+                      </mat-select>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="fill" class="full-width">
+                      <mat-label>Technologies</mat-label>
+                      <mat-select [formControl]="formControl.controls.technologie" multiple>
+                        <mat-select-trigger>
+                          {{formControl.controls.technologie.value?.[0] || ''}}
+                          @if ((formControl.controls.technologie.value?.length || 0) > 1) {
+                            <span
+                              class="example-additional-selection">
+                              (+{{(formControl.controls.technologie.value?.length || 0) - 1}}
+                              {{formControl.controls.technologie.value?.length === 2 ? 'other' :
+                              'others'}})
+                            </span>
+                          }
+                        </mat-select-trigger>
+                        @for (technologie of technologieList; track technologie) {
+                          <mat-option
+                          [value]="technologie.id">{{technologie.libelle}}</mat-option>
+                        }
+                      </mat-select>
+                      @if (formControl.controls.manager.hasError('required')) {
+                        <mat-error>
+                          La selection d'au moins une technologie est <strong>obligatoire</strong>
+                        </mat-error>
+                      }
+                    </mat-form-field>
+                  </div>
+                  <mat-dialog-actions align="end">
+                    <div class="d-flex">
+                      <button mat-button color="primary" class="me-2 ">Enregistrer</button>
+                      <button mat-button color="primary" mat-dialog-close>Annuler</button>
+                    </div>
+                  </mat-dialog-actions>
+                </div>
+
+
+              </div>
+            </form>

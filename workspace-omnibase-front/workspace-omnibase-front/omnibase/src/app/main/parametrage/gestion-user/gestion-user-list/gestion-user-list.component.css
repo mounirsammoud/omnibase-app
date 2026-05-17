@@ -1,0 +1,62 @@
+table.mat-table {
+  border-spacing: 0;
+  width: 100% !important;
+}
+
+.header-row {
+  height: 5vh;
+  color: #445d7b;
+  background: #d1dced;
+  font-weight: bold;
+}
+
+table,
+td {
+  border: 1px solid grey;
+  border-collapse: collapse;
+  padding: 5px;
+}
+
+/* Begin Material table */
+
+table {
+  width: 100%;
+}
+
+th {
+  background-color: var(--omnibase-table-header-color);
+}
+
+table,
+td {
+  border-width: 0px 0px 0px 0px;
+  border-color: #fff #fff #d7def7 #fff;
+  border-style: solid solid solid solid;
+  border-collapse: collapse !important;
+  color: var(--omnibase-blue-color);
+}
+
+
+tr.mat-row:nth-child(even) {
+  height: 50px !important;
+  background-color: var(--omnibase-table-cell-color) !important;
+}
+
+.mat-form-field {
+  display: inline-block;
+  position: relative;
+  text-align: left;
+  width: 25%;
+}
+
+.avatar {
+  width: 3em;
+  height: 3em;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 5px;
+  border: 2px solid #d1dced;
+  margin-top: 4%;
+}
+
+

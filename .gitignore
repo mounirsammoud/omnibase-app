@@ -1,0 +1,8 @@
+*.7z
+backups/
+node_modules/
+dist/
+target/
+.idea/
+.vscode/
+*.log

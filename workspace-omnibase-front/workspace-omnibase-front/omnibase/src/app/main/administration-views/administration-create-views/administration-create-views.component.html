@@ -1,0 +1,87 @@
+<form (ngSubmit)="onSubmit()">
+
+  <div class="modal-header d-flex flex-row">
+    <h2 mat-dialog-title class="modal-header-h2">Création d'un employe</h2>
+    <button mat-dialog-close mat-button style="margin-left: auto; color: #445d7b;">X</button>
+  </div>
+  <div class="d-flex flex-row">
+    <label style="border-radius: 10em;" for="file-upload" title="Choisir image de l'employe"
+      class="d-flex flex-column custom-file-upload text-label cursor bg-img-light col-form-label">
+      @if (imageData) {
+        <img [src]="imageData" class="load-upload-img" alt="profile-img"
+          title="Image du client" />
+      }
+      @if (!imageData) {
+        <span class="text-center">Cliquer pour choisir la photo de l'employe</span>
+      }
+      <input id="file-upload" (change)="processFilePhoto($event)" type="file" accept="image/png, image/jpeg"
+        style="display: none;" />
+      </label>
+      <div class="d-flex flex-column padding-24" style="width: 60%;">
+        <mat-dialog-content>
+          <mat-form-field class="full-width" appearance="fill">
+            <mat-label>Prénom</mat-label>
+            <input type="text" matInput [formControl]="formControl.controls.prenoms"
+              [errorStateMatcher]="matcher" placeholder="Ex. Ala">
+              @if (formControl.controls.prenoms.hasError('required')) {
+                <mat-error>
+                  Le prénom est <strong>obligatoire</strong>
+                </mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field class="full-width" appearance="fill">
+              <mat-label>Nom</mat-label>
+              <input type="text" matInput [formControl]="formControl.controls.nom"
+                [errorStateMatcher]="matcher" placeholder="Ex. Cherif">
+                @if (formControl.controls.nom.hasError('required')) {
+                  <mat-error>
+                    Le nom est <strong>obligatoire</strong>
+                  </mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="fill" class="full-width">
+                <mat-label>Fonction</mat-label>
+                <mat-select [formControl]="formControl.controls.functionId">
+                  @for (function of functions; track function) {
+                    <mat-option [value]="function.id">
+                      {{function.name}}
+                    </mat-option>
+                  }
+                </mat-select>
+                @if (formControl.controls.functionId.hasError('required')) {
+                  <mat-error>
+                    La fonction de l'employe est <strong>obligatoire</strong>
+                  </mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field class="full-width" appearance="fill">
+                <mat-label>Email</mat-label>
+                <input type="email" matInput [formControl]="formControl.controls.email"
+                  [errorStateMatcher]="matcher" placeholder="Ex. ala.cherif@omnilog.fr">
+                </mat-form-field>
+
+
+
+                <mat-dialog-actions align="end">
+
+                  <div class="d-flex" style="justify-content: end;">
+                    <button mat-raised-button style="background-color: var(--omnibase-error);" mat-dialog-close>
+                      <span style="color: var(--omnibase-white);">Annuler</span>
+                    </button>
+                    <button mat-raised-button style="background-color: var(--omnibase-primary);" class="me-2">
+                      <span style="color: var(--omnibase-white);">Enregistrer</span>
+                      @if (isLoading) {
+                        <mat-icon><mat-spinner color="primary" diameter="20">
+                        </mat-spinner></mat-icon>
+                      }
+                    </button>
+                  </div>
+                </mat-dialog-actions>
+              </mat-dialog-content>
+
+            </div>
+          </div>
+        </form>

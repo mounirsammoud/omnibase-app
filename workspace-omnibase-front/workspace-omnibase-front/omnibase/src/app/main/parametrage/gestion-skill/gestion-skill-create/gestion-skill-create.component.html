@@ -1,0 +1,51 @@
+<form (ngSubmit)="onSubmit()">
+
+  <div class="modal-header d-flex flex-row">
+    <h2 mat-dialog-title class="modal-header-h2">Création d'une technologie</h2>
+    <button mat-dialog-close mat-button style="margin-left: auto; color: #445d7b;">X</button>
+  </div>
+  <div class="d-flex flex-column padding-24">
+    <mat-dialog-content>
+
+      <mat-form-field class="full-width" appearance="fill">
+        <mat-label>Nom</mat-label>
+        <input type="text" matInput [formControl]="formControl.controls.name" [errorStateMatcher]="matcher"
+          placeholder="Ex. Java">
+          @if (formControl.controls.name.hasError('required')) {
+            <mat-error>
+              Le nom de la couleur est <strong>obligatoire</strong>
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="full-width" appearance="fill">
+          <mat-label>Choix de la couleur</mat-label>
+          <input type="color" matInput [formControl]="formControl.controls.color" [errorStateMatcher]="matcher"
+            [(ngModel)]="colorValue" style="cursor: pointer;">
+            @if (formControl.controls.name.hasError('required')) {
+              <mat-error>
+                La couleur est <strong>obligatoire</strong>
+              </mat-error>
+            }
+          </mat-form-field>
+
+          <mat-dialog-actions align="end">
+
+            <div class="d-flex">
+              <button mat-raised-button style="background-color: var(--omnibase-error);" mat-dialog-close >
+                <span style="color: var(--omnibase-white);">Annuler</span>
+              </button>
+              <button mat-raised-button style="background-color: var(--omnibase-primary);" class="me-2">
+                <span style="color: var(--omnibase-white);">Enregistrer</span>
+                @if (isLoading) {
+                  <mat-icon><mat-spinner color="primary" diameter="20">
+                  </mat-spinner></mat-icon>
+                }
+              </button>
+            </div>
+          </mat-dialog-actions>
+        </mat-dialog-content>
+
+      </div>
+
+    </form>

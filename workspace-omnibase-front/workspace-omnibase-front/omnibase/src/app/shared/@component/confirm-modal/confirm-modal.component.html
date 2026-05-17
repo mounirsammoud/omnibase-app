@@ -1,0 +1,18 @@
+<div class="modal-content">
+    <div class="justify-content-start">
+        <h2 mat-dialog-title>Confirmation</h2>
+    </div>
+    <!--hr style="margin-bottom: 20px;"-->
+    <mat-dialog-content>
+        <p class="justify-content-start">{{messageContent}}</p>
+    </mat-dialog-content>
+    <!--hr style="margin-top: 20px;"-->
+    <mat-dialog-actions class="justify-content-end">
+        <button mat-raised-button [ngStyle]="{'background-color':_utilsService.getErrorColor()}" (click)="onNoClick()">
+            <span [ngStyle]="{'color':_utilsService.getWhiteColor()}">Annuler</span>
+        </button>
+        <button mat-raised-button [ngStyle]="{'background-color':_utilsService.getPrimaryColor()}"
+            (click)="onYesClick()">
+            <span [ngStyle]="{'color':_utilsService.getWhiteColor()}">Confirmer</span></button>
+    </mat-dialog-actions>
+</div>

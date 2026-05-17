@@ -1,0 +1,30 @@
+button {
+    margin-right: 8px;
+}
+
+.mat-button-primary {
+    color: #435d7b;
+    row-gap: 10px !important;
+}
+
+.mat-button-secondary {
+    color: #fb6161;
+    row-gap: 10px !important;
+}
+
+span {
+    color: #ffffff !important;
+}
+
+.mat-dialog-actions .mat-button-base+.mat-button-base,
+.mat-dialog-actions .mat-mdc-button-base+.mat-mdc-button-base {
+    margin-left: 0px !important;
+}
+
+.modal-content {
+    padding: 10px;
+}
+
+.mat-dialog-content {
+    color: var(--omnibase-blue-color);
+}

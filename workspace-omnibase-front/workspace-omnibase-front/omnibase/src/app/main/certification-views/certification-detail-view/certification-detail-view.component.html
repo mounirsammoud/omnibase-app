@@ -1,0 +1,79 @@
+<div class="d-flex flex-column w-100">
+
+  @if (isLoading) {
+    <div class="align-center">
+      <mat-icon><mat-spinner color="primary" diameter="30"></mat-spinner></mat-icon>
+    </div>
+  }
+
+  @if (certification && !isLoading) {
+    <div class="d-flex flex-row general-info">
+      <div class="d-flex flex-column" style="width: 100%;">
+        <div class="d-flex flex-row margin-bottom-5">
+          <mat-icon class="mat-home-icon">verified</mat-icon>
+          <h2>Certification | <span>{{ certification.nom }}</span></h2>
+        </div>
+
+        <mat-accordion multi="true" class="panels">
+          <mat-expansion-panel [expanded]="true">
+            <mat-expansion-panel-header>
+              <mat-panel-title>Détails de la certification</mat-panel-title>
+            </mat-expansion-panel-header>
+
+            <div class="d-flex flex-column detail-grid">
+              <div class="detail-row">
+                <span class="label">Nom :</span>
+                <span>{{ certification.nom }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">Organisme :</span>
+                <span>{{ certification.organisme || '-' }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">Consultant :</span>
+                <span>{{ certification.consultantFullName || '-' }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">Date d'obtention :</span>
+                <span>{{ certification.dateObtention || '-' }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">Date d'expiration :</span>
+                <span>{{ certification.dateExpiration || '-' }}</span>
+              </div>
+              <div class="detail-row">
+                <span class="label">Statut :</span>
+                <span class="chip" [ngStyle]="{'background': getStatutColor(certification.statut), 'color': 'white'}">
+                  {{ getStatutLabel(certification.statut) }}
+                </span>
+              </div>
+              <div class="detail-row">
+                <span class="label">Formation liée :</span>
+                @if (certification.formationId) {
+                  <a [routerLink]="['/formation', certification.formationId]" style="color: var(--omnibase-primary); cursor: pointer;">
+                    {{ certification.formationTitre }}
+                  </a>
+                } @else {
+                  <span>-</span>
+                }
+              </div>
+              @if (certification.fichier) {
+                <div class="detail-row">
+                  <span class="label">Fichier certificat :</span>
+                  <span>{{ certification.fichier }}</span>
+                </div>
+              }
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
+      </div>
+    </div>
+  }
+
+  @if (!certification && !isLoading) {
+    <div class="d-flex" style="justify-content:center; margin-top: 20px;">
+      Aucune certification trouvée.
+    </div>
+  }
+
+</div>

@@ -1,0 +1,130 @@
+span {
+  color: #ffffff !important;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+  position: absolute;
+  right: 0;
+  left: 0;
+  top: 0;
+  bottom: 0;
+}
+
+
+.mat-input-element {
+  font-size: 14px;
+
+}
+
+.left-card {
+  justify-content: center;
+  /* Centre horizontalement */
+  /*  align-items: center Centre verticalement */
+}
+
+
+.left-column {
+  width: 35%;
+  flex-grow: 1;
+  background-color: #202430;
+  position: relative;
+
+}
+
+.right-column {
+  width: 65%;
+  background-image: url('../../../assets/images/fond-auth.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+}
+
+
+.margin-bottom-10 {
+  margin-bottom: 10px;
+}
+
+.margin-bottom-20 {
+  margin-bottom: 20px;
+}
+
+.margin-bottom-30 {
+  margin-bottom: 30px;
+}
+
+.margin-bottom-40 {
+  margin-bottom: 40px;
+}
+
+.margin-bottom-50 {
+  margin-bottom: 50px;
+}
+
+.margin-bottom-60 {
+  margin-bottom: 60px;
+}
+
+.margin-bottom-70 {
+  margin-bottom: 70px;
+}
+
+
+/* Grande taille d'écran */
+@media screen and (min-width: 992px) {
+  /* Les styles actuels */
+
+  .mat-form-field {
+    width: 370px;
+  }
+
+  .left-card-center {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+
+/* Petite taille d'écran */
+@media screen and (max-width: 767px) {
+  .container {
+    flex-direction: column;
+    /* Empile les colonnes verticalement */
+  }
+
+  .left-column {
+    width: 100%;
+    /* Prend toute la largeur de l'écran */
+  }
+
+  .left-card {
+    text-align: center;
+    /* Centre le contenu */
+    padding: 20px;
+  }
+}
+
+/* Taille d'écran moyenne */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .container {
+    flex-direction: row;
+    /* Disposition en ligne */
+  }
+
+  .left-column {
+    width: 60%;
+    /* Prend 60% de la largeur de l'écran */
+  }
+
+  .right-column {
+    width: 40%;
+    /* Prend 40% de la largeur de l'écran */
+  }
+}
+
+:host ::ng-deep .mat-form-field-flex {
+  background-color: white !important;
+}

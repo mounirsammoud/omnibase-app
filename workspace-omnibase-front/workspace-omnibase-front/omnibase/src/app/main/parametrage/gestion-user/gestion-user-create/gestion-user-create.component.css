@@ -1,0 +1,118 @@
+  .full-width {
+      width: 100%;
+  }
+
+  .mat-button-primary {
+      color: #435d7b;
+      row-gap: 10px !important;
+  }
+
+  .mat-button-secondary {
+      color: #fb6161;
+      row-gap: 10px !important;
+  }
+
+  h2 {
+      color: var(--omnibase-primary);
+  }
+
+  .padding-24 {
+      padding: 24px !important;
+  }
+
+
+  .mat-flat-button.mat-primary,
+  .mat-raised-button.mat-primary,
+  .mat-fab.mat-primary,
+  .mat-mini-fab.mat-primary {
+      background-color: var(--omnibase-primary);
+  }
+
+  .modal-header {
+      border-bottom: 1px solid #e5e5e5 !important;
+  }
+
+  .modal-header-h2 {
+      margin-top: 10px !important;
+      margin-left: 10px !important;
+  }
+
+  .modal-footer {
+      border-top: 1px solid #a8a8a8 !important;
+      background: #e8e8e8 !important;
+  }
+
+
+  .mat-flat-button,
+  .mat-raised-button,
+  .mat-fab,
+  .mat-mini-fab {
+      color: rgb(255 255 255 / 87%);
+      background-color: #fff;
+  }
+
+
+  .radio-custom {
+      margin-right: 15px;
+  }
+
+
+  .custom-file-upload {
+    border: 1px solid #ccc;
+    width: 33%;
+    height: 245px;
+    margin: 3%;
+}
+
+  .full-width {
+      width: 100% !important;
+  }
+
+  
+
+  .form-width {
+    width: 100%;
+  }
+  
+  .mat-card-header-text {
+    margin: 0 0px !important;
+  }
+  
+  .photo {
+    position: absolute !important;
+    margin-left: 52em;
+    top: -7.2em;
+  }
+  
+  .radio-custom {
+    margin-right: 15px;
+  }
+  
+  .table-form {
+    margin: -2em 0px -3em 0px;
+  }
+  
+  .second-field {
+    position: relative;
+    top: -1.5em;
+  }
+  
+  
+  .load-upload-img {
+    width: 95%;
+    height: 100%;
+    border-radius: 7em;
+  }
+  
+  
+  .text-label {
+    text-align: center;
+  }
+  
+  .file-input {
+    display: none;
+  }
+  
+  .mat-form-field {
+    color: #445d7b;
+  }

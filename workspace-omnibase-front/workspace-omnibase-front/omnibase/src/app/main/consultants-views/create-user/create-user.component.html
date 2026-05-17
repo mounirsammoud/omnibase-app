@@ -1,0 +1,308 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title><span>{{isEdit ? " Modification" : " Enregistrement"}} d'un utilisateur </span></mat-card-title>
+  </mat-card-header>
+  <form #userForm="ngForm" [formGroup]="formControl" class="user-form" (ngSubmit)="onSubmit()">
+    <mat-form-field class="form-width">
+      <input matInput disabled value="Informations personnelles">
+    </mat-form-field>
+
+    <div class="d-flex flex-row column-gap-3">
+      <label style="border-radius: 40em !important;" for="file-upload" title="Choisir image du consultant"
+        class="d-flex flex-column custom-file-upload text-label cursor bg-img-light col-form-label">
+        @if (imageData) {
+          <img [src]="imageData" class="load-upload-img" alt="profile-img"
+            title="Image du consultant" />
+        }
+        @if (!imageData) {
+          <span class="text-center">Cliquer pour choisir une photo de profil</span>
+        }
+        <input id="file-upload" (change)="processFilePhoto($event)" type="file" accept="image/png, image/jpeg"
+          style="display: none;" />
+        </label>
+        <div class="d-flex flex-column form-width">
+          <table class="form-width table-form" cellspacing="15">
+            <tr>
+              <td>
+                <mat-form-field class="form-width">
+                  <mat-label>Nom</mat-label>
+                  <input type="text" matInput [formControl]="formControl.controls.lastName" [errorStateMatcher]="matcher"
+                    placeholder="Ex. Ala">
+                    @if (formControl.controls.lastName.hasError('required')) {
+                      <mat-error>
+                        Le Nom est <strong>obligatoire</strong>
+                      </mat-error>
+                    }
+                  </mat-form-field>
+                </td>
+                <td>
+                  <mat-form-field class="form-width">
+                    <mat-label>Prénom(s)</mat-label>
+                    <input type="text" matInput [formControl]="formControl.controls.firstName" [errorStateMatcher]="matcher"
+                      placeholder="Ex. Cherif">
+                      @if (formControl.controls.firstName.hasError('required')) {
+                        <mat-error>
+                          Le prénom est <strong>obligatoire</strong>
+                        </mat-error>
+                      }
+                    </mat-form-field>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <mat-form-field class="form-width">
+                      <mat-label>Date Naissance</mat-label>
+                      <input type="date" matInput [formControl]="formControl.controls.birthday">
+                    </mat-form-field>
+                  </td>
+
+                  <td>
+                    <mat-radio-group aria-label="Genre" [formControl]="formControl.controls.gender">
+                      <mat-radio-button class="radio-custom" color="primary" value="MALE">Homme</mat-radio-button>
+                      <mat-radio-button class="radio-custom" color="primary" value="FEMALE">Femme</mat-radio-button>
+                    </mat-radio-group>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <mat-form-field class="form-width second-field">
+                      <mat-label>Email</mat-label>
+                      <input type="email" matInput [formControl]="formControl.controls.email" [errorStateMatcher]="matcher"
+                        placeholder="Ex. alacherif@omnilog.fr">
+                        @if (formControl.controls.email.hasError('required')) {
+                          <mat-error>
+                            L'email est <strong>obligatoire</strong>
+                          </mat-error>
+                        }
+                      </mat-form-field>
+                    </td>
+                    <td><mat-form-field class="form-width second-field">
+                      <mat-label>Téléphone</mat-label>
+                      <input type="text" matInput [formControl]="formControl.controls.phone" [errorStateMatcher]="matcher">
+                      @if (formControl.controls.phone.hasError('required')) {
+                        <mat-error>
+                          Le téléphone est <strong>obligatoire</strong>
+                        </mat-error>
+                      }
+                    </mat-form-field>
+                  </td>
+                </tr>
+              </table>
+              <table class="form-width table-for" cellspacing="15">
+                <tr>
+                  <td>
+                    <mat-form-field class="form-width">
+                      <mat-label>Adresse</mat-label>
+                      <input type="text" [formControl]="formControl.controls.street" [errorStateMatcher]="matcher" matInput
+                        placeholder="Ex. 7 square">
+                        @if (formControl.controls.street.hasError('required')) {
+                          <mat-error>
+                            Le numéro de la street est <strong>obligatoire</strong>
+                          </mat-error>
+                        }
+                      </mat-form-field>
+                    </td>
+                    <td>
+                      <mat-form-field class="form-width">
+                        <mat-label>Ville</mat-label>
+                        <input type="text" matInput [formControl]="formControl.controls.city" [errorStateMatcher]="matcher"
+                          placeholder="Ex. Paris">
+                          @if (formControl.controls.city.hasError('required')) {
+                            <mat-error>
+                              La ville est <strong>obligatoire</strong>
+                            </mat-error>
+                          }
+                        </mat-form-field>
+                      </td>
+                      <td><mat-form-field class="form-width">
+                        <mat-label>Postal Code</mat-label>
+                        <input type="text" matInput [formControl]="formControl.controls.zipCode" [errorStateMatcher]="matcher"
+                          #zipCode maxlength="5" placeholder="Ex. 94105">
+                          <mat-hint align="end">{{zipCode.value.length}} / 5</mat-hint>
+                          @if (formControl.controls.zipCode.hasError('required')) {
+                            <mat-error>
+                              Le code postal est <strong>obligatoire</strong>
+                            </mat-error>
+                          }
+                        </mat-form-field>
+                      </td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+              <mat-form-field class="form-width">
+                <input matInput disabled value="Compétences et Attributions">
+              </mat-form-field>
+              <table class="form-width table-for" cellspacing="15">
+                <tr>
+                  <td style="width: 80%;">
+                    <mat-form-field class="form-width">
+                      <mat-label>Compétences favorites</mat-label>
+                      <mat-chip-grid #skillChipGrid aria-label="Sélection des compétences">
+                        @for (userSkill of userSkills; track userSkill) {
+                          <mat-chip-row (removed)="remove(userSkill)"
+                            [ngStyle]="{'background-color': userSkill?.skill?.color || '#445d7b','color':'white'}">
+                            {{userSkill?.skill?.name}} ({{userSkill.rating}}/5)
+                            <button matChipRemove [attr.aria-label]="'Supprimer ' + userSkill?.skill?.name">
+                              <mat-icon [ngStyle]="{'color':'white'}">cancel</mat-icon>
+                            </button>
+                          </mat-chip-row>
+                        }
+                      </mat-chip-grid>
+                      <input placeholder="Chercher une compétence (ex: Java, Angular...)" #skillInput [formControl]="formControl.controls.skills"
+                        [matAutocomplete]="auto" />
+                        <mat-autocomplete #auto="matAutocomplete" (optionSelected)="openModalAddUserSkill($event)">
+                          @for (skill of filteredOptions | async; track skill.id) {
+                            <mat-option [value]="skill">
+                              {{skill.name}}
+                            </mat-option>
+                          }
+                          @if ((filteredOptions | async)?.length === 0) {
+                            <mat-option disabled>Aucune compétence trouvée</mat-option>
+                          }
+                        </mat-autocomplete>
+                      </mat-form-field>
+                    </td>
+                    <td style="text-align: right; color: #445d7b;">
+                      <input hidden type="file" class="file-input" (change)="processFileCv($event)" #fileUpload>
+                      <div class="file-upload" style="position: relative;top: 1.7em;">
+                        {{fileCv?.fileName || "Sélectionnez votre CV"}}
+                        <button type="button" mat-mini-fab color="secondary" (click)="fileUpload.click()"
+                          style="top: -5px;left: 5px;">
+                          <mat-icon>attach_file</mat-icon>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+
+                <table class="form-width" cellspacing="15">
+                  <tr>
+                    <td>
+                      <mat-form-field class="form-width">
+                        <mat-label>Fonction</mat-label>
+                        <mat-select [formControl]="formControl.controls.function" (selectionChange)="functionChange($event)"
+                          [compareWith]="objectComparaison">
+                          @for (function of functions; track function) {
+                            <mat-option [value]="function">{{function.name}}</mat-option>
+                          }
+                        </mat-select>
+                        @if (formControl.controls.function.hasError('required')) {
+                          <mat-error>
+                            Veuillez sélectionner une fonction
+                          </mat-error>
+                        }
+                      </mat-form-field>
+                    </td>
+                    <td>
+                      <mat-form-field class="form-width">
+                        <mat-label>Responsable</mat-label>
+                        <mat-select [formControl]="formControl.controls.manager" (selectionChange)="managerChange($event)"
+                          [compareWith]="objectComparaison">
+                          @for (manager of managerList; track manager) {
+                            <mat-option [value]="manager">{{manager.fullName}}</mat-option>
+                          }
+                        </mat-select>
+
+                        @if (formControl.controls.manager.hasError('required')) {
+                          <mat-error>
+                            Veuillez sélectionner un responsable
+                          </mat-error>
+                        }
+                      </mat-form-field>
+                    </td>
+
+
+                    <td>
+                      <mat-form-field class="form-width">
+                        <mat-label>Client</mat-label>
+                        <mat-select [formControl]="formControl.controls.client" multiple>
+                          @for (client of clientList; track client) {
+                            <mat-option [value]="client?.id">{{client?.name}}</mat-option>
+                          }
+                        </mat-select>
+                      </mat-form-field>
+                    </td>
+
+                    <td>
+                      <mat-form-field class="form-width">
+                        <mat-label>Agence</mat-label>
+                        <mat-select [formControl]="formControl.controls.agency" (selectionChange)="clientChange($event)"
+                          [compareWith]="objectComparaison">
+                          @for (agency of agencyList; track agency) {
+                            <mat-option [value]="agency">{{agency.name}}</mat-option>
+                          }
+                        </mat-select>
+
+                        @if (formControl.controls.agency.hasError('required')) {
+                          <mat-error>
+                            Veuillez sélectionner une agence
+                          </mat-error>
+                        }
+                      </mat-form-field>
+                    </td>
+
+                  </tr>
+                </table>
+
+
+                <mat-card-actions>
+                  <div class="validate-button-position">
+                    @if (!isEdit) {
+                      <button (click)="userForm.resetForm()" mat-raised-button
+                        style="background-color: var(--omnibase-error);" routerLink="/consultants">
+                        <span style="color: var(--omnibase-white);">Annuler</span></button>
+                      }
+
+                      <button [disabled]="isLoading" type="submit" mat-raised-button
+                        style="background-color: var(--omnibase-primary);" class="me-2">
+                        <span style="color: var(--omnibase-white);">{{isEdit ? " Modifier" : " Ajouter"}}</span>
+                        @if (isLoading) {
+                          <mat-icon><mat-spinner color="primary" diameter="20">
+                          </mat-spinner></mat-icon>
+                        }
+                      </button>
+                    </div>
+                  </mat-card-actions>
+                </form>
+              </mat-card>
+
+              <ng-template #skillModalRef userSkill>
+                <h2 mat-dialog-title>{{userSkillSelected.skill?.name}}</h2>
+                <form [formGroup]="skillControl" class="skill-form" (ngSubmit)="addSkill()">
+                  <div mat-dialog-content>
+                    <p>Sur une échelle de 1 à 5 </p>
+
+                    <mat-form-field>
+                      <mat-label>Niveau</mat-label>
+                      <input type="number" matInput [formControl]="skillControl.controls.rating" max="5" min="0"
+                        [errorStateMatcher]="matcher">
+                      </mat-form-field>
+                      @if (skillControl.controls.rating.hasError('min')) {
+                        <mat-error>
+                          La note ne peut pas être inférieure à 0.
+                        </mat-error>
+                      }
+                      @if (skillControl.controls.rating.hasError('max')) {
+                        <mat-error>
+                          La note ne peut pas être supérieure à 5.
+                        </mat-error>
+                      }
+                    </div>
+
+                    <div mat-dialog-actions align="center">
+                      <button mat-raised-button style="background-color: var(--omnibase-error);" mat-dialog-close
+                        (click)="clearInput()">
+                        <span style="color: var(--omnibase-white);">Fermer</span></button>
+                        <button type="submit" mat-raised-button style="background-color: var(--omnibase-primary);" class="me-2">
+                          <span style="color: var(--omnibase-white);">Ajouter</span>
+                        </button>
+                      </div>
+                    </form>
+                  </ng-template>
+
+                  @if (loadingData) {
+                    <div class="spin">
+                      <mat-spinner [diameter]="30"></mat-spinner>
+                    </div>
+                  }

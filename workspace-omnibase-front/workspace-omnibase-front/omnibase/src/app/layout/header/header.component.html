@@ -1,0 +1,52 @@
+<!-- Toolbar -->
+<div class="toolbar" role="banner">
+  <div class="logo-container">
+    <span><strong>O</strong>mnibase</span>
+  </div>
+
+  <div class="toolbar-nav">
+    <div class="toolbar-item" *ngxPermissionsOnly="[VIEW_DASHBOARD]">
+      <span routerLink="/dashboard">Dashboard</span>
+    </div>
+    <div class="toolbar-item" *ngxPermissionsOnly="[VIEW_CONSULTANT]">
+      <span routerLink="/consultants">Consultants</span>
+    </div>
+    <div class="toolbar-item" *ngxPermissionsOnly="[VIEW_ADMINISTRATION]">
+      <span routerLink="/administrations">Administration</span>
+    </div>
+    <div class="toolbar-item" *ngxPermissionsOnly="[VIEW_CLIENT]">
+      <span routerLink="/clients">Clients</span>
+    </div>
+    <div class="toolbar-item" *ngxPermissionsOnly="[VIEW_EVENT]">
+      <span routerLink="/events">Évènement</span>
+    </div>
+    <div class="toolbar-item" *ngxPermissionsOnly="[VIEW_PARAMETRAGE]">
+      <span routerLink="/setting/permission-management">Paramétrage</span>
+    </div>
+  </div>
+  <div class="matMenuContent">
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item>
+        <mat-icon>account_circle</mat-icon>
+        <span class="black-color">Profile</span>
+      </button>
+      <button mat-menu-item (click)="handleLogout()">
+        <mat-icon>exit_to_app</mat-icon>
+        <span class="black-color">Se deconnecter</span>
+      </button>
+    </mat-menu>
+
+    <div class="profile-section" [matMenuTriggerFor]="menu" title="Menu utilisateur">
+      @if (this.decodedJwt) {
+        <span class="profile-conteneur">{{this.decodedJwt.name}}</span>
+      }
+      @if (this.profilePicture) {
+        <img src="{{this.profilePicture}}" alt="User Profile Image" class="profile-image" (error)="this.profilePicture=null" />
+      } @else {
+        <div class="profile-image avatar initials-avatar">
+          {{ (this.decodedJwt?.name?.split(' ')[0] || 'U') | initials: (this.decodedJwt?.name?.split(' ')[1] || '') }}
+        </div>
+      }
+    </div>
+  </div>
+</div>

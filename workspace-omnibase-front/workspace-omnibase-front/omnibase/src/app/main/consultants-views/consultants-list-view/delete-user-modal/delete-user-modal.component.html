@@ -1,0 +1,19 @@
+<h2 style="color: var(--omnibase-error);" mat-dialog-title>Suppression !</h2>
+<div mat-dialog-content>
+
+  <span>Vous êtes sur le point de supprimer l'utilisateur <strong>{{data?.fullName}}</strong>, êtes vous sûr de continuer ? </span>
+
+</div>
+<div mat-dialog-actions align="end">
+  <button mat-raised-button  style="background-color: var(--omnibase-primary); line-height: 30px;" mat-dialog-close>
+    <span style="color: var(--omnibase-white);">Non</span></button>
+    <button mat-raised-button  style="background-color: var(--omnibase-error); line-height: 30px;" (click)="deleteUser()">
+      <span style="color: var(--omnibase-white);">Oui</span>
+    </button>
+  </div>
+
+  @if (loadingData) {
+    <div class="spin">
+      <mat-spinner [diameter]="30"></mat-spinner>
+    </div>
+  }

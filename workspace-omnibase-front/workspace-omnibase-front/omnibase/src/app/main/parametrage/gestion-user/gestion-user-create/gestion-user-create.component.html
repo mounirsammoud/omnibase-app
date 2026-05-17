@@ -1,0 +1,99 @@
+<form (ngSubmit)="onSubmit()">
+
+  <div class="modal-header d-flex flex-row">
+    <h2 mat-dialog-title class="modal-header-h2">Création d'un utilisateur</h2>
+    <button mat-dialog-close mat-button style="margin-left: auto; color: #445d7b;">X</button>
+  </div>
+  <div class="d-flex flex-row">
+    <label style="border-radius: 10em;" for="file-upload" title="Choisir image du consultant"
+      class="d-flex flex-column custom-file-upload text-label cursor bg-img-light col-form-label">
+      @if (imageData) {
+        <img [src]="imageData" class="load-upload-img" alt="profile-img"
+          title="Image du client" />
+      }
+      @if (!imageData) {
+        <span class="text-center">Cliquer pour choisir le logo du client</span>
+      }
+      <input id="file-upload" (change)="processFilePhoto($event)" type="file" accept="image/png, image/jpeg"
+        style="display: none;" />
+      </label>
+      <div class="d-flex flex-column padding-24" style="width: 60%;">
+        <mat-dialog-content>
+          <mat-form-field class="full-width" appearance="fill">
+            <mat-label>Nom</mat-label>
+            <input type="text" matInput [formControl]="formControl.controls.lastName"
+              [errorStateMatcher]="matcher" placeholder="Ex. Ala">
+              @if (formControl.controls.lastName.hasError('required')) {
+                <mat-error>
+                  Le nom est <strong>obligatoire</strong>
+                </mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field class="full-width" appearance="fill">
+              <mat-label>Prénom</mat-label>
+              <input type="text" matInput [formControl]="formControl.controls.firstName"
+                [errorStateMatcher]="matcher" placeholder="Ex. Cherif">
+                @if (formControl.controls.firstName.hasError('required')) {
+                  <mat-error>
+                    Le prenom est <strong>obligatoire</strong>
+                  </mat-error>
+                }
+              </mat-form-field>
+
+              <mat-form-field class="full-width" appearance="fill">
+                <mat-label>Email</mat-label>
+                <input type="email" matInput [formControl]="formControl.controls.email"
+                  [errorStateMatcher]="matcher" placeholder="Ex. alacherif@omnilog.fr">
+                  @if (formControl.controls.email.hasError('required')) {
+                    <mat-error>
+                      L'email est <strong>obligatoire</strong>
+                    </mat-error>
+                  }
+                  @if (formControl.controls.email.hasError('pattern')) {
+                    <mat-error>
+                      email <strong>non valide</strong>
+                    </mat-error>
+                  }
+                </mat-form-field>
+
+                <mat-form-field class="full-width" appearance="fill">
+                  <mat-label>Mot de passe</mat-label>
+                  <input class="custom-field-input" matInput [formControl]="formControl.controls.password"
+                    [errorStateMatcher]="matcher" [type]="hidePassword ? 'password' : 'text'">
+                    <button mat-icon-button matSuffix (click)="togglePasswordVisibility()"
+                      [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hidePassword">
+                      <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+                    </button>
+                    @if (formControl.controls.password.hasError('required')) {
+                      <mat-error>
+                        Le mot de passe est <strong>obligatoire</strong>
+                      </mat-error>
+                    }
+                  </mat-form-field>
+
+                  <mat-radio-group aria-label="Genre" [formControl]="formControl.controls.gender">
+                    <mat-radio-button class="radio-custom" color="primary" value="MALE">Homme</mat-radio-button>
+                    <mat-radio-button class="radio-custom" color="primary" value="FEMALE">Femme</mat-radio-button>
+                  </mat-radio-group>
+
+                  <mat-dialog-actions align="end">
+
+                    <div class="d-flex" style="justify-content: end;">
+                      <button mat-raised-button style="background-color: var(--omnibase-error);" mat-dialog-close>
+                        <span style="color: var(--omnibase-white);">Annuler</span>
+                      </button>
+                      <button mat-raised-button style="background-color: var(--omnibase-primary);" class="me-2">
+                        <span style="color: var(--omnibase-white);">Enregistrer</span>
+                        @if (isLoading) {
+                          <mat-icon><mat-spinner color="primary" diameter="20">
+                          </mat-spinner></mat-icon>
+                        }
+                      </button>
+                    </div>
+                  </mat-dialog-actions>
+                </mat-dialog-content>
+
+              </div>
+            </div>
+          </form>
